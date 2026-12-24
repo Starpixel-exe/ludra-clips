@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Cosmyu's energy drink ratings</title>
+<meta name="description" content="Swipe through every energy drink, rate the ones you've tried, and share your tier list.">
+<meta property="og:title" content="Cosmyu's energy drink tier list">
+<meta property="og:description" content="Swipe through every energy drink, rate the ones you've tried, and share your tier list.">
+<meta property="og:image" content="https://starpixel-exe.github.io/ludra-clips/energy/preview.jpg">
+<meta property="og:url" content="https://starpixel-exe.github.io/ludra-clips/energy/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+2:wght@500;700;800&display=swap">
@@ -97,6 +103,7 @@ h1{font-size:clamp(17px,1.500vw,24px);line-height:1.1;white-space:nowrap;flex:1}
   <symbol id="i-deck" viewBox="0 0 24 24"><rect x="8" y="4" width="11" height="15" rx="2.500"/><path d="M5 7.500v10A3.500 3.500 0 0 0 8.500 21"/></symbol>
   <symbol id="i-fridge" viewBox="0 0 24 24"><rect x="5.500" y="3" width="13" height="18" rx="2.500"/><path d="M5.500 10h13M9 6v1.500M9 13v3"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.500h11M9 12h11M9 17.500h11M4.500 6.500h.01M4.500 12h.01M4.500 17.500h.01"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M7.500 8 12 3.500 16.500 8M5 12.500V18a2.500 2.500 0 0 0 2.500 2.500h9A2.500 2.500 0 0 0 19 18v-5.500"/></symbol>
   <symbol id="i-mix" viewBox="0 0 24 24"><path d="M3 7h3.500c5 0 5.500 10 10.500 10h4M3 17h3.500c1.800 0 3-1.300 4-3M13.500 9.500c.9-1.500 2-2.500 3.500-2.500h4M18.500 4.500 21 7l-2.500 2.500M18.500 14.500 21 17l-2.500 2.500"/></symbol>
   <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8.500h3.500L9 6h6l1.500 2.500H20V19H4Z"/><circle cx="12" cy="13.300" r="3.300"/></symbol>
   <symbol id="i-open" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
@@ -119,6 +126,7 @@ h1{font-size:clamp(17px,1.500vw,24px);line-height:1.1;white-space:nowrap;flex:1}
 <style>
 #fridge,#drinks{max-width:var(--cap);margin:auto;padding:16px 16px 40px}
 .ttl{font-size:clamp(28px,4.500vw,46px);line-height:1.08}.lede{color:var(--paper);margin-top:6px}
+.frh{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}.frh>div{flex:1 1 300px}.frh .b{display:flex;align-items:center;gap:9px;min-height:50px;padding-inline:22px}.guest .own{display:none}
 #big{margin-top:18px;padding-bottom:10px}
 .sh{position:relative;padding:14px 12px 0}
 .sh .T{display:flex;align-items:baseline;gap:9px;line-height:1.1;padding:0 4px 4px}.sh .T b{font:400 32px/1 var(--show);display:block}.sh .T small{font-weight:700;font-size:13px;color:#525a78}
@@ -129,11 +137,11 @@ h1{font-size:clamp(17px,1.500vw,24px);line-height:1.1;white-space:nowrap;flex:1}
 #code{margin:10px 0;min-height:84px;resize:vertical;font-size:14px}.acts2{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
 @media (min-width:900px){#fridge,#drinks{padding:20px 28px 60px}.under{grid-template-columns:1fr 1fr;gap:56px}.sh{display:grid;grid-template-columns:104px minmax(0,1fr);padding:10px 22px 0}.sh .T{display:block;align-self:start;padding:44px 0 0}.sh ul{--row:192px;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));background:repeating-linear-gradient(#0000 0 124px,#fff 124px 128px,#f3f6fd 128px 182px,#c2cde4 182px 184px,#0000 184px var(--row))}.sh button{height:184px}.sh button .can{height:118px}.sh button span{font-size:13.500px;margin-inline:6px}.sh .T b{font-size:58px}.sh .T small{font-size:14px}.sh button em{margin-left:20px}}
 </style>
-  <h2 class="ttl">The fridge</h2><p class="lede" id="fav"></p>
+  <div class="frh"><div><h2 class="ttl" id="frT">The fridge</h2><p class="lede" id="fav"></p></div><button class="b" id="share" hidden><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>Share my list</button><button class="b" id="mine" hidden></button></div>
   <div class="fridge" id="big"></div>
   <div class="under"><div id="avgBox"><h2 style="font-size:24px">Best brands</h2><div id="avg"></div></div>
   <div><h2 style="font-size:24px">Take it with you</h2><div class="acts2"><button class="b" id="copy">Copy the tier list</button><button class="q" id="still"></button></div>
-    <details style="margin-top:14px"><summary class="link" style="cursor:pointer">Move my ratings to another device</summary><p id="movesay"></p><textarea id="code" aria-label="Your ratings code" placeholder="Paste a code here"></textarea><div class="acts2" style="margin-top:0"><button class="b" id="cGet">Get my code</button><button class="q ed" id="cPut">Load this code</button></div></details></div></div>
+    <details class="own" style="margin-top:14px"><summary class="link" style="cursor:pointer">Move my ratings to another device</summary><p id="movesay"></p><textarea id="code" aria-label="Your ratings code" placeholder="Paste a code here"></textarea><div class="acts2" style="margin-top:0"><button class="b" id="cGet">Get my code</button><button class="q ed" id="cPut">Load this code</button></div></details></div></div>
 </section>
 
 <section id="drinks" aria-label="All drinks" hidden>
@@ -162,6 +170,7 @@ dialog{border:0;padding:20px;width:min(100vw - 24px,440px);max-width:none;max-he
 #ask p{margin-top:8px}#ask .b{background:var(--stop);border-color:var(--stop);color:#2b0610}
 #sweep,#pick{width:min(100vw - 24px,1180px)}#sweep[open],#pick[open]{display:flex;flex-direction:column}#chips{overflow-y:auto;margin:10px -8px 14px;padding:0 8px;flex:1}#chips h3{margin:16px 0 8px}#chips .c{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
 #chips button{padding:8px 4px 8px;border-radius:14px;background:var(--ground);font-weight:700;font-size:13.500px;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;overflow-wrap:anywhere}#chips .can{height:66px;transform-origin:50% 100%;transition:transform .18s cubic-bezier(.3,1.600,.5,1);pointer-events:none}#chips button[aria-pressed=true]{background:var(--stop);color:#2b0610}#chips button[aria-pressed=true] .can{transform:scale(1.12,.42) rotate(-3deg)}
+#sharer{width:min(100vw - 24px,640px)}#srI{display:block;width:100%;max-height:44svh;object-fit:contain;object-position:top;margin:12px 0 4px;border-radius:14px;background:var(--ground);min-height:120px;transition:opacity .2s}#srI.wait{opacity:.35}#sharer label{display:block;font-weight:700;margin:12px 0 5px}#srU{font-size:14px;color:var(--mute);text-overflow:ellipsis}#srO{margin-top:8px;font-size:14.500px}#note a{color:var(--pop)}
 #pick .bl{margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}#pick .bl button b{white-space:normal}
 #toast{position:fixed;z-index:40;left:50%;translate:-50%;top:10px;display:flex;align-items:center;gap:14px;background:var(--paper);color:#191427;padding:8px 10px 8px 18px;border-radius:14px;font-weight:700;box-shadow:0 8px 24px #0007;width:max-content;max-width:calc(100vw - 24px);min-height:48px}#toast button{flex:none;background:#191427;color:#fff;border-radius:9px;padding:6px 14px;min-height:34px}
 @media (min-width:1080px){#toast{left:28px;top:auto;bottom:26px;translate:none}}
@@ -173,9 +182,11 @@ dialog{border:0;padding:20px;width:min(100vw - 24px,440px);max-width:none;max-he
 <dialog id="pick" aria-labelledby="pkT"><h2 id="pkT">Pick a brand</h2><div class="acts2"><button class="q" id="pkM"><svg class="ic" aria-hidden="true"><use href="#i-bin"/></svg>Clear out many</button><button class="q" id="pkX">Close</button></div><div class="bl" id="bl2"></div></dialog>
 <input type="file" id="pic" accept="image/*" hidden>
 <dialog id="crop" aria-labelledby="crT"><h2 id="crT"></h2><p>Drag to line up your can, slide to zoom.</p><canvas id="cv" width="320" height="640" tabindex="0" aria-label="Your photo. Use the arrow keys to move it."></canvas><input type="range" id="cz" min="1" max="4" step=".01" value="1" aria-label="Zoom"><div class="acts2"><button class="b" id="crY">Use this photo</button><button class="q" id="crN">Cancel</button></div></dialog>
+<dialog id="sharer" aria-labelledby="srT"><h2 id="srT">Share my list</h2><img id="srI" alt="Picture of your tier list"><label for="srW">Name on the picture</label><input type="text" id="srW" maxlength="24" placeholder="Leave empty for 'My'" autocomplete="off"><div class="acts2"><button class="b" id="srL">Copy link</button><button class="q" id="srS">Save picture</button><button class="q" id="srG" hidden>Send picture</button><button class="q" id="srX">Close</button></div><label for="srU">The link shows your fridge to anyone who opens it</label><input type="text" id="srU" readonly><p id="srO">Drinks you added yourself are in the picture but not in the link.</p></dialog>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
 <script>window.SITE=true;/* Drink catalog. "# Brand | group", then "Line: flavor; flavor". A leading "-" line means no line name.
-   Saved ratings and deletions are keyed by the brand, line and flavor names, so don't rename existing entries; add new ones. */
+   Saved ratings and deletions are keyed by the brand, line and flavor names, so don't rename existing entries; add new ones.
+   Shared links count positions, so add new flavors at the end of their brand and new brands at the end of the list. Never reorder or remove. */
 window.GROUPS={big:"Big names",fit:"Gym and wellness",game:"Gaming",us:"More US brands",old:"Retired or hard to find",am:"Canada and Latin America",eu:"UK and Europe",jp:"Japan",asia:"Korea and the rest of Asia",au:"Australia and New Zealand",af:"Africa"};
 window.CATALOG=`
 # Monster Energy | big
@@ -915,7 +926,7 @@ const BASE=[]; {
 const byId=Object.fromEntries(BASE.map(b=>[b.id,b]));
 
 /* ---- saved state.  r: ratings, x: deleted flavors, c: added flavors, gone: brand deleted, ok: brand is one she has tried ---- */
-let D={}, ready=false, view=false, db=null, exists={}, queue={};
+let D={}, ready=false, view=false, guest=false, db=null, exists={}, queue={};
 const clone=o=>JSON.parse(JSON.stringify(o||{}));
 const merge=(a,b)=>{for(const k in b)if(b[k]&&typeof b[k]==='object')a[k]=merge(a[k]&&typeof a[k]==='object'?a[k]:{},b[k]);else a[k]=b[k];return a};
 const rec=id=>D[id]||{};
@@ -929,6 +940,7 @@ const findB=id=>brands().find(b=>b.id===id);
 const save=(id,patch)=>{D[id]=merge(clone(D[id]),patch);push(id,{patch})};
 const put=(id,whole)=>{D[id]=clone(whole);push(id,{whole:clone(whole)})};
 function push(id,job){
+  if(guest)return;
   if(!db){try{localStorage.setItem(LS,JSON.stringify(D))}catch(e){note("This browser won't let the page save. Use the code in the Fridge to keep your ratings.")}return}
   (queue[id]=queue[id]||[]).push(job);if(queue[id].length===1)drain(id);
 }
@@ -1251,19 +1263,83 @@ $('swY').onclick=()=>{
 };
 
 /* ---- the fridge tab ---- */
+const canName=x=>x.f.name.length<9||/^(original|classic|zero)/i.test(x.f.name)?x.b.name+' '+x.f.name:x.f.name;
 function drawTiers(){
   const all=rated(),t=all[0],same=t?all.filter(x=>x.v===t.v).length:0;
   $('fav').textContent=!ready?'Opening the fridge.':t?(same>1?`${plural(all.length,'drink')} rated. ${same} share the top score of ${t.v}.`:`${plural(all.length,'drink')} rated. The favorite is ${t.b.name} ${t.f.name} at ${t.v}.`):view?'Nothing rated yet.':'Nothing in here yet. Every drink you rate lands on a shelf.';
-  let hi=9;$('big').innerHTML=TIERS.map(([L,lo])=>{const a=all.filter(x=>x.v>=lo&&x.v<hi);hi=lo;return `<div class="sh"><div class="T"><b>${L}</b><small>${span(lo)}</small></div>${a.length?`<ul>${a.map(x=>`<li><button data-r="${esc(x.b.id)}/${esc(x.f.id)}" aria-label="${esc(x.b.name)} ${esc(x.f.name)}, ${x.v} stars">${can(x.b,x.f)}<em>${x.v}</em><span>${esc(x.f.name.length<9||/^(original|classic|zero)/i.test(x.f.name)?x.b.name+' '+x.f.name:x.f.name)}</span></button></li>`).join('')}</ul>`:'<ul></ul>'}</div>`}).join('');
+  let hi=9;$('big').innerHTML=TIERS.map(([L,lo])=>{const a=all.filter(x=>x.v>=lo&&x.v<hi);hi=lo;return `<div class="sh"><div class="T"><b>${L}</b><small>${span(lo)}</small></div>${a.length?`<ul>${a.map(x=>`<li><button data-r="${esc(x.b.id)}/${esc(x.f.id)}" aria-label="${esc(x.b.name)} ${esc(x.f.name)}, ${x.v} stars">${can(x.b,x.f)}<em>${x.v}</em><span>${esc(canName(x))}</span></button></li>`).join('')}</ul>`:'<ul></ul>'}</div>`}).join('');
   const m={};for(const x of all)(m[x.b.name]=m[x.b.name]||[]).push(x.v);
   const av=Object.entries(m).map(([n,v])=>[n,mean(v),v.length]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]).slice(0,12);
-  $('avgBox').hidden=!av.length;$('avg').innerHTML=av.map(([n,v,k])=>`<div class="bar"><p><span>${esc(n)}, ${plural(k,'drink')}</span><b>${v.toFixed(1)}</b></p><i style="width:${v*20}%"></i></div>`).join('');$('copy').hidden=!all.length;
+  $('avgBox').hidden=!av.length;$('avg').innerHTML=av.map(([n,v,k])=>`<div class="bar"><p><span>${esc(n)}, ${plural(k,'drink')}</span><b>${v.toFixed(1)}</b></p><i style="width:${v*20}%"></i></div>`).join('');$('copy').hidden=!all.length;$('share').hidden=guest||!all.length;
 }
 $('big').onclick=e=>{const t=e.target.closest('[data-r]');if(!t||view)return;const [b,f]=two(t.dataset.r);if(f)openSheet(b,f)};
 async function copyText(t,done){
   try{await navigator.clipboard.writeText(t);toast(done);return}catch(e){}
   const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();toast(ok?done:'Copying is blocked here')}
-$('copy').onclick=()=>{const a=rated();let hi=9;copyText("Cosmyu's energy drink ratings\n"+TIERS.map(([L,lo])=>{const r=a.filter(x=>x.v>=lo&&x.v<hi);hi=lo;return r.length?`\n${L} tier\n`+r.map(x=>`${x.v} ${x.b.name} ${x.f.name}`).join('\n'):''}).filter(Boolean).join('\n'),'Tier list copied')};
+$('copy').onclick=()=>{const a=rated();let hi=9;copyText(listTitle()+"\n"+TIERS.map(([L,lo])=>{const r=a.filter(x=>x.v>=lo&&x.v<hi);hi=lo;return r.length?`\n${L} tier\n`+r.map(x=>`${x.v} ${x.b.name} ${x.f.name}`).join('\n'):''}).filter(Boolean).join('\n'),'Tier list copied')};
+
+/* ---- sharing. A link holds only stars, packed by each drink's place in catalog.js: no names or typed text, so a link can't show anything rude ---- */
+const HOME='https://starpixel-exe.github.io/ludra-clips/energy/',B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+function pack(){
+  let o='001';const g=n=>{const t=n.toString(2);o+='0'.repeat(t.length-1)+t},v={};for(const x of rated())v[x.b.id+'/'+x.f.id]=x.v;
+  const bs=BASE.map((b,i)=>[i,b.f.map((f,j)=>[j,v[b.id+'/'+f.id]]).filter(x=>x[1])]).filter(x=>x[1].length);let p=-1;g(bs.length+1);
+  for(const [i,fs] of bs){g(i-p);p=i;g(fs.length);let q=-1;for(const [j,r] of fs){g(j-q);q=j;o+=(r*2).toString(2).padStart(4,'0')}}
+  while(o.length%6)o+='0';return o.replace(/.{6}/g,t=>B64[parseInt(t,2)]);
+}
+function unpack(s){
+  try{
+    let o='',p=0;for(const c of s){const i=B64.indexOf(c);if(i<0)return null;o+=i.toString(2).padStart(6,'0')}
+    const take=n=>{if(p+n>o.length)throw 0;p+=n;return parseInt(o.slice(p-n,p),2)},g=()=>{let z=0;while(!take(1))if(++z>11)throw 0;return z?1<<z|take(z):1};
+    if(take(3)!==1)return null;const d={};let n=g()-1,i=-1;
+    while(n-->0){i+=g();const b=BASE[i];if(!b)return null;let k=g(),j=-1;const r={};while(k-->0){j+=g();const v=take(4)/2,f=b.f[j];if(f&&v>0&&v<=5)r[f.id]=v}d[b.id]={r}}
+    return Object.keys(d).length?d:null;
+  }catch(e){return null}
+}
+let who=SITE?'':'Cosmyu';try{who=localStorage.getItem('cosmyu-energy-name')??who}catch(e){}
+const listTitle=()=>(who?who+"'s":'My')+' energy drink tier list';
+const load=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+async function inline(u){if(!u||u.startsWith('data:'))return u;try{const b=await(await fetch(u)).blob();return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})}catch(e){return ''}}
+async function picture(){
+  const all=rated(),n=all.length,[iw,ch,fs]=n<=40?[131,172,17]:n<=130?[109,146,15]:[82,132,0],W=1600,X=50,L=150,cols=Math.floor((W-2*X-L-34)/iw),strip=fs*3+26,ih=ch+(fs?strip+9:26),top=250;let y=top+14,hi=9,cans='';
+  const rows=TIERS.map(([t,lo])=>{const a=all.filter(x=>x.v>=lo&&x.v<hi);hi=lo;const r={t,lo,a,y,h:Math.max(146,Math.ceil(a.length/cols)*ih+18)};y+=r.h;return r}),bot=y+12,H=bot+74;
+  for(const r of rows)for(let i=0;i<r.a.length;i++){const x=r.a[i],cx=X+L+(i%cols)*iw+(iw-ch/2)/2,cy=r.y+12+Math.floor(i/cols)*ih,u=await inline(photo(x.b,x.f));cans+=`<svg x="${cx}" y="${cy}" width="${ch/2}" height="${ch}" viewBox="0 0 64 128">${u?`<image href="${esc(u)}" width="64" height="128"/>`:Cans.make(x.b,x.f).svg}</svg>`}
+  const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('width',W);sv.setAttribute('height',H);sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML=`<defs>${Cans.DEFS}</defs>${cans}`;
+  const [art,sheet]=await Promise.all([load($('lean').querySelector('img').src).catch(()=>null),load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(sv))),document.fonts.load('400 50px "Dela Gothic One"',listTitle()+'SABCD').catch(()=>{}),document.fonts.load('700 20px "M PLUS 2"').catch(()=>{})]);
+  const k=Math.min(1,Math.sqrt(14e6/(W*H))),cv=document.createElement('canvas'),c=cv.getContext('2d');cv.width=W*k;cv.height=H*k;c.scale(k,k);
+  const box=(x,y,w,h,r,f)=>{c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()},F=(z,s)=>s?`400 ${z}px "Dela Gothic One",sans-serif`:`700 ${z}px "M PLUS 2",sans-serif`,say=(t,x,y,f,col,al='left')=>{c.font=f;c.fillStyle=col;c.textAlign=al;c.fillText(t,x,y)};
+  box(0,0,W,H,0,'#1b1626');c.fillStyle='#292138';c.beginPath();c.arc(W/2,H/2,Math.max(W,H)*.52,0,7);c.fill();
+  if(art){const h=262;c.drawImage(art,W-X-70-h*art.width/art.height,top-h+16,h*art.width/art.height,h)}
+  const T=listTitle();let z=58;c.font=F(z,1);while(z>26&&c.measureText(T).width>1010)c.font=F(--z,1);say(T,X+6,138,F(z,1),'#fbf9ff');
+  const best=all[0];let s=`${plural(n,'drink')} rated. Top pick: ${best.b.name} ${best.f.name}`;c.font=F(25);if(c.measureText(s).width>1030)s=plural(n,'drink')+' rated';say(s,X+8,188,F(25),'#d3c5f7');
+  box(X,top,W-2*X,bot-top,30,'#f7f8fe');box(X+10,top+10,W-2*X-20,bot-top-20,22,'#dfe7f6');
+  for(const r of rows){
+    const m=Math.max(1,Math.ceil(r.a.length/cols));for(let i=0;i<m;i++){const yy=r.a.length?r.y+12+i*ih+ch-3:r.y+r.h-31,sh=fs&&r.a.length?strip:20;box(X+10,yy,W-2*X-20,sh,0,'#f9fbff');box(X+10,yy+sh,W-2*X-20,3,0,'#b9c6df')}
+    const my=r.a.length?r.y+12+ch*.56:r.y+62;say(r.t,X+40,my,F(66,1),'#1d2136');say(span(r.lo),X+41,my+28,F(19),'#525a78');
+  }
+  c.drawImage(sheet,0,0,W,H);
+  for(const r of rows)r.a.forEach((x,i)=>{const cx=X+L+(i%cols)*iw+iw/2,cy=r.y+12+Math.floor(i/cols)*ih;c.font=F(16,1);const vw=c.measureText(x.v).width+12;box(cx+ch*.12,cy+4,vw,25,8,'#ffc936');say(x.v,cx+ch*.12+vw/2,cy+22,F(16,1),'#1d2136','center');
+    if(!fs)return;c.font=F(fs);const ws=canName(x).split(' '),ls=[''];for(const w of ws){const t=(ls[ls.length-1]+' '+w).trim();if(c.measureText(t).width>iw-8&&ls[ls.length-1])ls.push(w);else ls[ls.length-1]=t}
+    if(ls.length>3){ls.length=3;ls[2]+='\u2026'}ls.forEach((t,q)=>{while(t.length>2&&c.measureText(t).width>iw-6)t=t.replace(/.\u2026?$/,'\u2026');say(t,cx,cy+ch+fs+3+(3-ls.length)*(fs+3)/2+q*(fs+3),F(fs),'#1d2136','center')})});
+  say('Make yours at '+HOME.replace(/^https:..|.$/g,''),W/2,H-28,F(23),'#d3c5f7','center');
+  return new Promise(r=>cv.toBlob(r,'image/png'));
+}
+let pic=null,picT=0,picN=0;
+async function drawPic(){const n=++picN;$('srI').classList.add('wait');try{const b=await picture();if(n!==picN)return;pic=b;const r=new FileReader();await new Promise(k=>{r.onload=k;r.readAsDataURL(b)});if(n!==picN)return;$('srI').src=r.result;$('srI').classList.remove('wait');$('srG').hidden=!canSend();$('srS').disabled=false}catch(e){if(n===picN){$('srI').hidden=true;$('srS').disabled=true}}}
+const picFile=()=>new File([pic],'energy-drink-tier-list.png',{type:'image/png'}),canSend=()=>{try{return matchMedia('(pointer:coarse)').matches&&navigator.canShare({files:[picFile()]})}catch(e){return false}};
+$('share').onclick=()=>{const own=rated().some(x=>x.b.g==='own'||x.f.line==='Added by you');$('srU').value=HOME+'#list='+pack();$('srW').value=who;$('srO').hidden=!own;$('srI').hidden=false;$('srS').disabled=true;$('srG').hidden=true;$('sharer').showModal();$('srL').focus();drawPic()};
+$('srW').oninput=e=>{who=e.target.value.trim();try{localStorage.setItem('cosmyu-energy-name',who)}catch(x){}clearTimeout(picT);picT=setTimeout(drawPic,350)};
+$('srU').onclick=e=>e.target.select();
+$('srL').onclick=async()=>{const t=$('srU').value;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){$('srU').select();try{ok=document.execCommand('copy')}catch(x){}}$('srL').textContent=ok?'Link copied':'Copy it from the box';setTimeout(()=>$('srL').textContent='Copy link',2200)};
+$('srS').onclick=()=>{if(!pic)return;const a=document.createElement('a'),u=URL.createObjectURL(pic);a.href=u;a.download='energy-drink-tier-list.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),20000)};
+$('srG').onclick=async()=>{try{await navigator.share({files:[picFile()],text:$('srU').value})}catch(e){}};
+$('srX').onclick=()=>$('sharer').close();
+$('mine').onclick=()=>{location.href=location.pathname};
+const linked=()=>SITE&&/^#list=([\w-]{2,6000})$/.exec(location.hash);
+function visit(){
+  const m=linked();if(!m)return false;const d=unpack(m[1]);if(!d){setTimeout(()=>note("That shared link doesn't work. It may have been cut short."));return false}
+  let own=false;try{own=Object.values(JSON.parse(localStorage.getItem(LS))||{}).some(x=>x&&Object.values(x.r||{}).some(Boolean))}catch(e){}
+  guest=true;view=true;D=d;S.f='done';document.body.classList.add('view','guest');$('frT').textContent='A shared fridge';$('mine').hidden=false;$('mine').textContent=own?'Back to my fridge':'Make my own list';live();return true;
+}
 $('movesay').textContent=SITE?'Your ratings are saved in this browser only. Get your code here, then load it on the other device.':'Your ratings already follow your Claude account. Use a code to bring them to or from the Google Site version.';
 $('cGet').onclick=()=>{$('code').value=JSON.stringify(D,(k,v)=>k==='p'&&v&&typeof v==='object'?undefined:v);$('code').select();copyText($('code').value,'Code copied')};
 $('cPut').onclick=()=>{
@@ -1282,7 +1358,7 @@ function draw(){if(S.tab==='swipe'){for(const [k,el] of cards)el.remove();cards.
 const setHash=t=>{try{history.replaceState(null,'','#'+t)}catch(e){}};
 function go(t,quiet){if(view&&t==='swipe')t='fridge';S.tab=t;for(const id of ['swipe','fridge','drinks'])$(id).hidden=id!==t;for(const b of $('tabs').children)b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');if(!quiet){if(!SITE)setHash(t);scrollTo(0,0)}draw();snap()}
 $('tabs').onclick=e=>{const t=e.target.closest('button');if(t)go(t.dataset.t)};
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['swipe','fridge','drinks'].includes(h)&&h!==S.tab)go(h,1)});
+addEventListener('hashchange',()=>{if(linked())return location.reload();const h=location.hash.slice(1);if(['swipe','fridge','drinks'].includes(h)&&h!==S.tab)go(h,1)});
 const stillSay=()=>{$('still').hidden=Fizz.calm;$('still').textContent=Fizz.still?'Start the fizz':'Stop the fizz'};
 $('still').onclick=()=>{Fizz.pause(!Fizz.still);stillSay()};stillSay();
 let rT=0,rW=innerWidth;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(S.tab==='swipe'&&ready&&!busy&&!g&&(innerWidth!==rW)){rW=innerWidth;draw()}},180)});
@@ -1290,9 +1366,9 @@ $('newB').oninput=snap;
 
 /* ---- start ---- */
 function live(){const first=!ready;ready=true;if(first)draw()}
-function local(msg){try{D=JSON.parse(localStorage.getItem(LS))||{}}catch(e){D={}}note(msg);live()}
+function local(msg){try{D=JSON.parse(localStorage.getItem(LS))||{}}catch(e){D={}}note(msg);if(SITE&&self!==top&&'GestureEvent' in window){$('note').innerHTML=`Safari forgets ratings made here once it's closed. <a href="${HOME}" target="_blank" rel="noopener">Open the full page</a> to keep them.`;$('note').hidden=false}live()}
 async function boot(){
-  const cl=window.claude;if(SITE||!cl||!cl.use)return local('');
+  const cl=window.claude;if(SITE||!cl||!cl.use)return local($('note').textContent);
   const slow=setTimeout(()=>{if(!ready)note('Still connecting to your saved ratings.')},10000);
   cl.use('assets').then(a=>{assets=a;if(a&&ready&&S.tab==='swipe'&&!busy&&!g)draw()}).catch(()=>{});
   const [d,user]=await Promise.all([cl.use('db').catch(()=>null),cl.use('user').catch(()=>null)]);
@@ -1308,7 +1384,7 @@ async function boot(){
   },()=>{clearTimeout(slow);note('Lost the connection to your saved ratings. Reload to keep going.');if(!ready){view=true;live()}});
 }
 function start(h){h=h||{};for(const k of ['b','mix','q','f','open','cur'])if(h[k]!==undefined)S[k]=h[k];$('q').value=S.q||'';if(h.add)$('newB').value=h.add;
-  const k=location.hash.slice(1);go(['swipe','fridge','drinks'].includes(k)?k:h.tab||'swipe',1);boot()}
+  const k=location.hash.slice(1);go(['swipe','fridge','drinks'].includes(k)?k:h.tab||'swipe',1);if(!visit())boot();else go('fridge',1)}
 const hot=window.claude?.hot;if(!SITE&&hot?.ready)hot.ready(start);else start(hot?.data);
 }
 </script>
