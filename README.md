@@ -8,4 +8,4 @@ File names start with `p1-` for Phase 1 moves and `p2-` for Phase 2 moves.
 
 ## Energy drink ratings
 
-`energy/` holds the page and art for **Cosmyu's energy drink ratings**. The Google Site loads `energy/site.js` through jsDelivr.
+`energy/` holds the page and art for **Cosmyu's energy drink ratings**. The Google Site shows it from GitHub Pages: https://starpixel-exe.github.io/ludra-clips/energy/
