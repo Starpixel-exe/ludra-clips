@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Cosmyu's energy drink ratings</title>
-<meta name="description" content="Swipe through every energy drink, rate the ones you've tried, and share your tier list.">
+<meta name="description" content="Swipe through energy drinks, rate the ones you've tried, and share your tier list.">
 <meta property="og:title" content="Cosmyu's energy drink tier list">
-<meta property="og:description" content="Swipe through every energy drink, rate the ones you've tried, and share your tier list.">
+<meta property="og:description" content="Swipe through energy drinks, rate the ones you've tried, and share your tier list.">
 <meta property="og:image" content="https://starpixel-exe.github.io/ludra-clips/energy/preview.jpg">
 <meta property="og:url" content="https://starpixel-exe.github.io/ludra-clips/energy/">
 <meta name="twitter:card" content="summary_large_image">
@@ -184,10 +184,10 @@ dialog{border:0;padding:20px;width:min(100vw - 24px,440px);max-width:none;max-he
 <dialog id="crop" aria-labelledby="crT"><h2 id="crT"></h2><p>Drag to line up your can, slide to zoom.</p><canvas id="cv" width="320" height="640" tabindex="0" aria-label="Your photo. Use the arrow keys to move it."></canvas><input type="range" id="cz" min="1" max="4" step=".01" value="1" aria-label="Zoom"><div class="acts2"><button class="b" id="crY">Use this photo</button><button class="q" id="crN">Cancel</button></div></dialog>
 <dialog id="sharer" aria-labelledby="srT"><h2 id="srT">Share my list</h2><img id="srI" alt="Picture of your tier list"><label for="srW">Name on the picture</label><input type="text" id="srW" maxlength="24" placeholder="Leave empty for 'My'" autocomplete="off"><div class="acts2"><button class="b" id="srL">Copy link</button><button class="q" id="srS">Save picture</button><button class="q" id="srG" hidden>Send picture</button><button class="q" id="srX">Close</button></div><label for="srU">The link shows your fridge to anyone who opens it</label><input type="text" id="srU" readonly><p id="srO">Drinks you added yourself are in the picture but not in the link.</p></dialog>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
-<script>window.SITE=true;/* Drink catalog. "# Brand | group", then "Line: flavor; flavor". A leading "-" line means no line name.
+<script>window.SITE=true;/* Drink catalog. "# Brand | group", then "Line: flavor; flavor". A leading "-" line means no line name. "Name = what it tastes like" adds a note under the name.
    Saved ratings and deletions are keyed by the brand, line and flavor names, so don't rename existing entries; add new ones.
    Shared links count positions, so add new flavors at the end of their brand and new brands at the end of the list. Never reorder or remove. */
-window.GROUPS={big:"Big names",fit:"Gym and wellness",game:"Gaming",us:"More US brands",old:"Retired or hard to find",am:"Canada and Latin America",eu:"UK and Europe",jp:"Japan",asia:"Korea and the rest of Asia",au:"Australia and New Zealand",af:"Africa"};
+window.GROUPS={big:"Energy Drinks"};
 window.CATALOG=`
 # Monster Energy | big
 Original: Original Green; Zero Sugar; Lo-Carb; Absolutely Zero; Orange Dreamsicle; Electric Blue; Strawberry Shot; Strawberry Shot Zero Sugar; Vanilla Shot; Lando Norris Zero Sugar; Lewis Hamilton; Lewis Hamilton Zero Sugar; The Doctor (Rossi); Gronk; Assault; Super Cola; Mule Ginger Brew; Cuba Lima; Cuba Libre; Import; Import Light; M3; Übermonster; Unleaded; Dub Edition Mad Dog; Dub Edition Baller's Blend
@@ -291,418 +291,26 @@ Baya: Mango Guava; Raspberry Lime; Pineapple Passionfruit
 # Dutch Bros Rebel | big
 -: Original Blue Rebel; Sugar Free Blue Rebel; Aftershock; Shark Attack; Electric Berry; Double Rainbro; Galaxy Fish; Dragon Slayer; OG Gummybear; Palm Beach; Tiger's Blood; Dino Egg
 
-# ZOA | fit
--: Original; White Peach; Cherry Limeade; Wild Orange; Pineapple Coconut; Strawberry Watermelon; Tropical Punch; Green Apple; Super Berry; Frosted Grape
-
-# Bucked Up | fit
--: Blue Raz; Blood Raz; Killa OJ; Mango Tango; Miami; Pink Lemonade; Pump-N-Grind; Rocket Pop; Strawberry Kiwi; Wild Orchard; Grape Gainz; Swole Whip; Sour Bucks
-
-# RYSE Fuel | fit
--: Baja Cooler; Smarties; Blackberry Lemonade; SunnyD Tangy Original; Ring Pop Berry Blast; Ring Pop Cherry; Country Time Pink Lemonade; Kool-Aid Tropical Punch
-
-# 3D Energy | fit
--: Berry Blue; Candy Punch; Citrus Mist; Frost; Grape; Liberty Pop; Alphaland; Strawberry Lemonade; Galaxy Lime
-
-# Raze Energy | fit
--: Baja Lime; Galaxy Burst; Georgia Peach; Guava Mango; Phantom Freeze; South Beach; Sour Gummy Worms; Strawberry Colada; Voodoo; Watermelon Freeze
-
-# Gorilla Mind | fit
--: Bombsicle; Cherry Blackout; Mango Peach; Orange Dream; Tiger's Blood
-
-# REDCON1 | fit
--: Tiger's Blood; Sour Gummy Bear; Strawberry Kiwi; Strawberry Mango; Rainbow Candy; Vice City; Grape; Blue Lemonade; Orange Crush
-
-# Accelerator | fit
--: Berry Lemonade; Orange Mango; Kiwi Lime; Orange Cream
-
-# A SHOC | fit
--: Fruit Punch; Cherry Lime; Açaí Berry; Watermelon; Citrus; Peach Mango; Frozen Rosé; Shoc Wave; Swirl Pop
-
-# GOAT Fuel | fit
--: Açaí Berry; Mango Passionfruit; Peach Pineapple; Tropical Berry; Gummy Bear; Blueberry Lemonade
-
-# 1st Phorm Energy | fit
--: Orange Fury; Blue Raspberry; Cherry Limeade
-
-# Amino Energy | fit
-Sparkling: Juicy Strawberry; Mango Pineapple Limeade; Watermelon; Wild Berry; Peach Bellini; Black Cherry
-
-# Jocko Fuel | fit
--: Afterburner Orange; Sour Apple Sniper; Mango Mayhem; Dak Savage
-
-# Black Rifle Energy | fit
--: Project Mango; Ranger Berry; Freedom Punch
-
-# Bloom Sparkling Energy | fit
--: Strawberry Watermelon; Raspberry Lemon; Peach Mango; Cherry Lime; Crisp Apple
-
-# GORGIE | fit
--: Electric Berry; Mango Tango; Just Peachy; Watermelon Crush
-
-# Lost and Found | fit
--: Orange Splash; Cherry Lemonade; Glacier Burst
-
-# Gatorade Fast Twitch | fit
--: Cool Blue; Strawberry Watermelon; Glacier Freeze; Tropical Mango; Orange; Grape
-
-# FITAID Energy | fit
--: Mango Sorbet; Peach Mandarin
-
-# XYIENCE | fit
--: Cran-Razz; Mango Guava; Cherry Lime; Frostberry Blast; Blu Pom; Fruit Punch; Melon Mayhem
-
-# Zipfizz | fit
--: Berry; Citrus; Grape; Orange Cream; Pink Lemonade; Black Cherry; Blue Raspberry; Peach Mango; Pink Grapefruit; Fruit Punch
-
-# Liquid I.V. Energy | fit
--: Lemon Ginger; Yuzu Pineapple; Strawberry Lemonade
-
-# G FUEL | game
-Cans: Blue Ice; Rainbow Sherbet; Sour Cherry; PewDiePie (Lingonberry); Tropical Rain; FaZeberry; Miami Nights; Hype Sauce; Battle Juice; Peach Rings (Sonic); Sour Power (Sonic); Sage Mode (Naruto); Hack N' Slash; Flavor Bomb (Free Guy); Watermelon Limeade
-Tubs: FaZeberry; Blue Ice; Pink Drip; Hype Sauce; Tropical Rain; Miami Nights; Strawberry Shortcake; Peach Cobbler; Rainbow Sherbet; Bahama Mama; Bubble Gum; Star Fruit; Rocket Pop; Ragin' Gummy Fish; Sour Chug Rug; Shiny Splash; The Juice; Radioactive Lemonade; Berry Bomb; Grape; Lemonade; Green Apple; Fruit Punch; Watermelon; Pineapple; Cherry Lollipop; Cat Spray (Mewgenics)
-
-# Gamer Supps | game
--: Guacamole Gamer Fart 9000; Açaí Blueberry; Dragonfruit; Purple Drank; Lemonade; Pink Lemonade; Blue Raspberry
-
-# Sneak Energy | game
--: Blue Raspberry; Tropikilla; Cherry Bomb; Purple Storm; Strawberry Watermelon; Sour Apple; Stealth
-
-# Rogue Energy | game
--: Cotton Candy; Watermelon; Tropical Punch; Pink Lemonade; Dragon Fruit Mango
-
-# Bawls Guarana | game
--: Original; Cherry; Root Beer; Orange; Ginger; Zero; Cherry Cola
-
-# Mana Energy Potion | game
--: Mana; Health
-
-# Liquid Death Energy | us
--: Tropical Terror; Scary Strawberry; Orange Horror; Murder Mystery
-
-# V8 +Energy | us
--: Peach Mango; Pomegranate Blueberry; Orange Pineapple; Black Cherry; Strawberry Banana; Cranberry Raspberry; Honeycrisp Apple Berry; Healthy Greens; Watermelon Guava
-
-# Yerba Madre (Guayakí) | us
--: Enlighten Mint; Bluephoria; Revel Berry; Lemon Elation; Orange Exuberance; Peach Revival; Tropical Uprising; Pure Mind
-Sparkling: Classic Gold; Cranberry Pomegranate; Grapefruit Ginger; Lima Limón
-
-# Yachak | us
--: Ultimate Mint; Berry Red; Passionfruit
-
-# Zevia Energy | us
--: Grapefruit; Kola; Mango Ginger; Raspberry Lime; Strawberry Kiwi; Pineapple Paradise
-
-# Hiball | us
--: Grapefruit; Wild Berry; Vanilla; Lemon Lime; Black Cherry; Peach; Watermelon Mint
-
-# Uptime | us
--: Original Citrus; Blood Orange; Blueberry Pomegranate; Tropical Pineapple
-
-# AriZona Energy | us
--: RX Energy Herbal Tonic; Caution Performance Energy
-
-# Venom | us
--: Black Mamba; Black Cherry Kiwi; Mojave Rattler; Death Adder; Killer Taipan; Strawberry Apple; Watermelon Lime
-
-# Rip It | us
--: Power; A'Tomic Pom; Citrus X; Tribute; Le-MON; Red Zone
-
-# XS Energy | us
--: Classic; Cranberry Grape Blast; Citrus Blast; Tropical Blast; Black Cherry Cola Blast; Cola Blast; Root Beer Blast; Electric Lemon Blast; Wild Berry Blast; Mango Pineapple Guava
-
-# MiO Energy | us
--: Açaí Berry Storm; Black Cherry; Green Thunder; Tropical Fusion; Strawberry Pineapple Smash; Wicked Blue Citrus
-
-# Sambazon Energy | us
--: Original Açaí Berry; Low Calorie; Açaí Berry Pomegranate
-
-# Aspire | us
--: Cranberry; Mango Lemonade; Raspberry Açaí; Apple Açaí
-
-# Bing | us
--: Black Cherry; Raspberry; Blackberry
-
-# DNA Energy | us
--: Citrus; Lemon Lime; CryoBerry; Sugar Free Citrus
-
-# Runa | us
--: Blood Orange; Berry; Watermelon; Pineapple
-
-# Steaz Energy | us
--: Berry; Superfruit
-
-# Kirkland Signature Energy | us
--: Orange; Tropical; Strawberry Watermelon
-
-# Red Thunder (Aldi) | us
--: Original; Sugar Free
-
-# Liquid Ice | us
--: Original; Sugar Free
-
-# Go Fast! | us
--: Original; Light
-
-# Rowdy Energy | old
--: Cotton Candy; Strawberry Lemonade; Peach Mango; Blue Raspberry; Cherry Limeade; Sour Candy
-
-# Coca-Cola Energy | old
--: Original; Zero Sugar; Cherry; Cherry Zero Sugar
-
-# Redline | old
--: Triple Berry; Star Blast; Grape; Watermelon; Cotton Candy; Blue Razz; Sour Heads
-
-# Jolt | old
--: Cola; Blue Bolt; Cherry Bomb; Silver; Ultra
-
-# SoBe Adrenaline Rush | old
--: Original; Sugar Free
-
-# No Fear | old
--: Original; Sugar Free
-
-# Lost Energy | old
--: Original; Five-O; Perfect 10; Cadillac; Big Gun
-
-# CRUNK!!! | old
--: Original; Grape Açaí; Mango Peach; Citrus; Low Carb
-
-# Cocaine Energy | old
--: Original; Cut; Free
-
-# TaB Energy | old
--: Original
-
-# Verve | old
--: Original; Bold
-
-# Spike | old
--: Original
-
-# GURU | am
--: Original; Lite; Matcha; Yerba Mate; Guayusa Tropical Punch; Theanine Fruit Punch; Peach Mango Punch
-Zero: Wild Berry; Ruby Red; Wild Ice Pop
-
-# Beaver Buzz | am
--: Citrus; Saskatoon Berry; Green Machine
-
-# Vive100 | am
--: Original
-
-# Volt | am
--: Yellow; Ginseng; Blue
-
-# Baly | am
--: Original; Maçã Verde (Green Apple); Melancia (Watermelon); Coco e Açaí; Tropical; Tadala
-
-# TNT Energy | am
--: Original; Zero
-
-# Fusion Energy | am
--: Original
-
-# Ciclón | am
--: Original
-
-# Lucozade | eu
-Energy: Original; Orange; Cherry; Pink Lemonade; Caribbean Crush; Apple Blast; Watermelon and Strawberry Cooler; Blucozade
-Alert: Original; Cherry Blast; Tropical Burst; Blue Rush; Mango Peachade
-
-# Relentless | eu
--: Origin; Cherry; Passion Punch; Mango; Raspberry; Apple and Kiwi; Peach; Watermelon
-
-# Boost (UK) | eu
--: Original; Sugar Free; Red Berry; Exotic Fruits; Citrus Zing; Apple and Raspberry
-
-# Emerge | eu
--: Original
-
-# PWR-BRU | eu
--: Origin; Diablo; Dropkick; Maverick
-
-# Rubicon RAW | eu
--: Raspberry and Blueberry; Orange and Mango; Cherry and Pomegranate; Apple and Guava
-
-# Burn | eu
--: Original; Apple Kiwi; Mango; Cherry; Lemon Ice; Passion Punch; Sour Twist
-
-# HELL Energy | eu
--: Classic; Zero; Strong Apple; Strong Red Grape; Strong Focus; Black Cherry; Multivitamin; Ice Cool; A.I.
-Ice Coffee: Latte; Cappuccino; Double Espresso; Salted Caramel
-
-# NOCCO | eu
--: Caribbean; Tropical; Miami Strawberry; Blood Orange Del Sol; Mango Del Sol; Limón Del Sol; Cassis; Pear; Apple; Ramonade; Juicy Breeze; Juicy Melba
-
-# 28 BLACK | eu
--: Açaí; Sour Cherry; Sour Mango-Kiwi; Pink Grapefruit-Mint
-
-# effect | eu
--: Classic; Zero; Massive Berry; Black Açaí
-
-# Club-Mate | eu
--: Original; Granatapfel (Pomegranate); Winter Edition
-
-# Rhino's | eu
--: Original; Sugar Free
-
-# Mad-Croc | eu
--: Original; Light
-
-# Bullit | eu
--: Original; Sugar Free
-
-# Power Horse | eu
--: Original; Sugar Free
-
-# S-Budget Energy | eu
--: Original
-
-# Battery | eu
--: Original; No Calories; Fresh; Stripped
-
-# CULT | eu
--: Original; Raw
-
-# Tiger Energy | eu
--: Classic; Zero; Mojito
-
-# Black Energy | eu
--: Original; Mojito; Zero
-
-# DZIK | eu
--: Original; Tropical
-
-# Big Shock! | eu
--: Original; Gold; Exotic; Bitters
-
-# Semtex | eu
--: Original; Cool
-
-# BOMBA! | eu
--: Classic; Blue
-
-# XL Energy | eu
--: Original; Sugar Free
-
-# Crazy Tiger | eu
--: Original
-
-# Adrenaline Rush | eu
--: Original
-
-# ZONe | jp
--: Energy; Ver. 1.0.0; Firewall; Unlimited Zero
-
-# RAIZIN | jp
--: Original; Purple Wing; Green Wing
-
-# Real Gold | jp
--: Original; Dragon Boost; Ultra Charge
-
-# Oronamin C | jp
--: Original
-
-# Lipovitan | jp
--: Lipovitan D; Energy
-
-# Dekavita C | jp
--: Original
-
-# Dodekamin | jp
--: Original; Strong
-
-# Chocola BB | jp
--: Sparkling
-
-# kiiva | jp
--: Original
-
-# Regain | jp
--: Original
-
-# Miracle Energy V | jp
--: Original
-
-# HOT6 | asia
--: Original; Zero; The King Power; The King Force; The King Rush; The King Zero
-
-# Bacchus | asia
--: Bacchus-D; Bacchus-F
-
-# Krating Daeng | asia
--: Original; Extra
-
-# Carabao | asia
--: Original; Sugar Free; Green Apple; Mandarin Orange; Mango Burst
-
-# M-150 | asia
--: Original
-
-# Shark | asia
--: Original; Sugar Free
-
-# Sting | asia
--: Strawberry (Red); Gold; Blue Current
-
-# Cobra | asia
--: Original; Smart
-
-# Extra Joss | asia
--: Original
-
-# Kuku Bima | asia
--: Original; Grape; Mango
-
-# Number 1 | asia
--: Original
-
-# Warrior | asia
--: Grape; Strawberry
-
-# Eastroc Super Drink | asia
--: Original
-
-# Hi-Tiger | asia
--: Original
-
-# Tzinga | asia
--: Lemon Mint; Mango Strawberry; Tropical Trip
-
-# Thums Up Charged | asia
--: Original
-
-# V Energy | au
--: Green (Original); Blue; Sugar Free; Black; Zero; Raspberry Lemonade; Pineapple and Watermelon
-
-# Mother | au
--: Original; Epic Swell; Frosty Berry; Passion; Kicked Apple; Green Storm; Sugar Free
-
-# Musashi Energy | au
--: Blue Raspberry; Mango; Purple Grape; Peach; Kiwi Strawberry; Watermelon
-
-# Lift Plus | au
--: Original
-
-# Demon Energy | au
--: Original
-
-# Live+ | au
--: Ascend; Persist
-
-# Red Eye | au
--: Classic; Power
-
-# Predator | af
--: Gold Strike; Purple Rain; Mean Green; Red Dawn
-
-# Dragon Energy | af
--: Original
-
-# Score | af
--: Original
-
-# Fearless | af
--: Classic; Red Berry
+# G FUEL | big
+Cans: Blue Ice; Rainbow Sherbet; Sour Cherry; PewDiePie (Lingonberry); Tropical Rain; FaZeberry; Miami Nights = Strawberry Piña Colada; Hype Sauce = Raspberry Lemonade; Battle Juice; Peach Rings (Sonic); Sour Power (Sonic); Sage Mode (Naruto); Hack N' Slash; Flavor Bomb (Free Guy); Watermelon Limeade
+Tubs: FaZeberry; Blue Ice; Pink Drip; Hype Sauce = Raspberry Lemonade; Tropical Rain; Miami Nights = Strawberry Piña Colada; Strawberry Shortcake; Peach Cobbler; Rainbow Sherbet; Bahama Mama = Coconut Pineapple Orange; Bubble Gum; Star Fruit; Rocket Pop; Ragin' Gummy Fish; Sour Chug Rug = Sour Blue Raspberry; Shiny Splash = Blueberry Lemonade; The Juice; Radioactive Lemonade; Berry Bomb; Grape; Lemonade; Green Apple; Fruit Punch; Watermelon; Pineapple; Cherry Lollipop; Cat Spray (Mewgenics); Nuka Cola (Fallout); Snow Cone; Blue Bomber Slushee (Mega Man) = Vanilla Blue Raspberry; Isaac's Tears (Binding of Isaac) = White Grape Pineapple; Strawberry GF = Strawberry Guava Coconut; Butters Strawberry Candy; Peach Rings (Sonic); Sage Mode (Naruto); Rasengan (Naruto); GEAR5; Super Saiyan 3; Domain Expansion; Sukuna's Finger; Prison Realm; Idle Transfiguration; Rabbits Escape; Devil Hunter; Miku Sweet Melodies; Los Angeles Aura; Final Boss Sour; Power Up! Push Pop; Frosty Pop; Mad Love; Eclipse; Angry Army Ammunition; Ashura; Vox Machina; Gundam MSM-310N; Armored Core EB-0309 STRIDER; MegaMan Rush; Dimension Dance; Glitch Mix; Dancing Dragon; Dust of Deliciousness; Good Guys; Dream Demon; Naranjita; POG Juice; Onions & Waffles
+
+# Rogue Energy | big
+Energy: Rocket Pop; Blue Raspberry; Tiger's Blood; Strawberry Kiwi; Grape Popsicle; Black Cherry; Pink Lemonade; Raspberry Tea; Fuji Apple Ginger; Galaxy Rush; Tropical White Peach; Sour Candy; Blood Orange; Watermelon; Cherry Limeade; Peach Mango; Mango Pineapple; Dragon Fruit Lemonade; Cotton Candy; Tropical Punch
+Extreme: Strawberry Lemonade; Green Apple
+Hydration: Dragon Fruit Mango; Fruit Punch; Snow Storm; Radiant Rush; Citrus Splash; Raspberry Peach
+
+# Gamer Supps | big
+GG: Guacamole Gamer Fart 9000 = Strawberry Lime; Goof Juice = Strawberry Kiwi; GOOD = Cherry; Brand Risk = Peach Mango Cream; CaseOh's Nuclear Bombsicle = Cherry, Lime and Blue Raspberry; Schlatt Milk = Raspberry Cream; Anime Girl Thigh = Orange Dreamsicle; Red 40; Copium = Cranberry; Toxic Lover = Blue Raspberry and Lemon; Yellow Crayon = Lemonade; Incel Tears = Peach Cream; Raw Meat = Watermelon Cantaloupe; Black Cherry; Just Melon = Honeydew Melon; Dragonfruit Punch; Açaí Blueberry; Lemonade; Pink Lemonade; Strawberry Lemonade; Blue Raspberry; Lean (Purple Drank) = Peach Tea and Lemonade; Delinquent Delight = Cloudberry; Girl Failure = Guava Peach Tea; Liquid Assets = Raspberry Apple; Jailberry Blast = Elderberry; Exotic Drop = Coconut Tropical Punch; Blo'Hole Blast = Passionfruit, Lime, Coconut and Mango; The Yogurt Effect = Mango; Sodapressed Despear = Pear; Sweet Six Pack = Cherry Pineapple; Date Night = Sour Rose and Lychee; Cherry Limecicle = Cherry Lime; Bramble = Blackberry; Blossom = Watermelon; Graveyard Dirt; Grandma's Ashes; Psycho Stimms = White Peach Lemonade; Burning Dragon Punch = Sour Fruit Punch; Mama Case's Peach Tea
+Creators: Acid Rain (Rainhoe) = Peach; BaoBerry (Bao) = Blueberry; BBL (Clooless) = Blueberry Lemonade; Blue Screen Babe (AmaLee) = Black Cherry and Lemon Tea; Chug Juice (LazarBeam) = Wild Berry Lemon Lime; Cosmic Mindbreak (SquChan) = Red Grape and Pomegranate; Crimson Moonburst (LordAethelstan) = Strawberry; Crusaderade (SwaggerSouls) = Mango Tea; Doggy Style (Buffpup) = Apple Peach Tea; Foxly (FoxyReine) = Tangerine Lime; Gunpowder Rush (Saruei) = Grape Apple; Kaho's Guil-tea Pleasure = Passionfruit Tea; Kissy Kissy Passion (Numi) = Passionfruit Mango; Nile Nectar (Trickywi) = Kiwi Nectarine; Pestily's Antidote = Lime; Plowed and Proud (Vienna) = Cranberry, Apple and Rhubarb; Sakura Splash (Silvervale) = Sour Cherry; Sinder's Pyro Power = Pomegranate Tea; Sploosh (Cottontail) = Coconut Mango; Vei's Bloodlust = Blackberry Limeade
+Collabs: Klaxosaur's Blood (DARLING in the FRANXX) = Watermelon Kiwi; JoJo's Ocean Stone Fruit = Plum; The Death and the Strawberry (BLEACH) = Strawberry Cream; RWBY = Raspberry, White Peach, Blackberry and Yuzu Lime; Browser Brew (Opera GX) = Black Currant; First Love Juice (Code Vein II) = Honey Ginseng Green Tea; Sunset Splash (Brown Dust 2); VI GG
+Older: Pineapple Cocktail; Sour Apple; Waifu Candy; Watermelon Ice; Misfits Melon; Mango Meta; Citrus Lemonade; Strawberry Bust; Lemon Limeade
+Cans: Guacamole Gamer Fart 9000 = Strawberry Lime; GOOD = Cherry; Goof Juice = Strawberry Kiwi; Brand Risk = Peach Mango Cream
+
+# Advanced GG | big
+Energy: Rocket Pop; Blue Razz Slush; Dream Team Punch; Cotton Candy; Strawberry Shortcake; Melon Cream Pop; Lychee; Original Ramune; Blueberry Ramune; Guava Berry; Sweet Guava 101; Mango Lemonade; Raspberry Lemonade; Fruit Punch; Fraggin' Fruit Punch; TheFruitPunch; Magic Rainbow Sherbet; Shiny Sherbet; Dippin' Dots Rainbow Ice; Jolly Pop = Blue Raspberry; Strawbango; Strawberry Lychee; Watermelon Lime; Pineapple Vice; Tidal Surge; Calamansi; Jamaica; Yuzu; Horchata; Taro Bubble Tea; Swallowtail Taro; Pumpkin Chai; Pumpkin's Pie; Maple Cream Latte; Krampus' Eggnog; Butterscotch; Chocolate Wonderland; Golden Caramel Egg = Chocolate Caramel; Mexican Hot Chocolate; Vanilla Peppermint; Moo Moo Milk; Good Cream Cake; Starberry Shortcake; Blueberry Bliss; Blue Razz Slime; Blue Razz Glitch; Red Razzle Dazzle; Awu Berry; Botted's Beamin' Berry; Kirana's Sass-Berry Punch; Pixxi's Blueberry Brew; Bikini Splash; Mai Tai; Sweet Hearts; Space Mangos; Cae's Melons; Sleighing Sorbet; Throw Pop; Pixel Punch; Purgatory Punch; Dragon Juice; Hawg Sweat; Gamer Girl Sweat; Mofoe Juice; Asylum Juice; Zombie Blood; Ecto-plasm; White Mystery; Evan Fruit Recruit; Fox Fluff Rush; Fairy Elixir; Angel's Tears; Bloodfrost; Crimson Abyss; Wolfsbane; Belladonna's Bane; Twilight Rose Tincture; Vampeaches Blood Offering; Kitsune's Mythic Mystery; Champion's Boost; Deep Sea Treasure; Heart of the Empress Elixir; Gigabyte Lychee; Spirit Blossom Lychee; Taekda's Lychee; Poharan's Gatling Guava
+Focus: Cherry Limeade; Spartakus' Tiger Blood; Strawberry Lemonade; Cherry Ice; Sour Rainbow Candy; Key Lime Pie; White Gummi Bear; Pineapple Dragon Fruit; Kiwi Lime; Loch Ness Lake Water; Vital Fluid Raging Blood Orange; Surebrec Spite Strawberry Banana; Bigfoot Berry Blast; Black Cherry Vanilla; Banana Split Sundae; Sour Watermelon; Sour Green Apple; Sour Black Cherry; Cranberry Lime; Blue Tropical Ice; Rad Raspberry; Strawberry Kiwi
+Hydration: Lemonade; Lychee; Rainbow Candy; Mango Dragon Fruit; Watermelon Swirl; Cucumber Lime; Margarita Lime; Birthday Lollipop = Strawberry Sour Cherry; Spiking Passionfruit (HAIKYU!!); Rosehip Lemonade (Kung Fu Tea); Peach Oolong Tea (Kung Fu Tea); Cosmic Crush; Prototype 001
 `;
 </script>
 <script>'use strict';
@@ -788,14 +396,14 @@ fish:()=>p('M-17 0C-10-10 3-9 9-1L17-8C15-2 15 3 17 9L9 2C3 10-10 10-17 0Z','#ff
 PIC.at=(k,x,y,s,r=0)=>`<g transform="translate(${x} ${y})${r?` rotate(${r})`:''} scale(${s})">${PIC[k]()}</g>`;
 
 /* what a flavor name means: picture and color. The first two matches in the name are used. */
-const WORDS=[['strawberr|strawbango|frosé','strawberry','#f2405f'],['black cherry','cherry','#8c1740'],['sour cherry|cherr|cherried','cherry','#d9203f'],['blood orange|blood raz','blood','#d6382f'],['grapefruit','grapefruit','#ff7a6e'],['orange|orangeade|orangesicle|tangerine|mandarin|clementine|satsuma|oj\\b|sunnyd','orange','#ff8a1f'],['yuzu|sudachi','yuzu','#e8cf2e'],['pink lemonade','lemon','#ff8fb0'],['lemon|citron|citrus|le-mon|lim[oó]n|ramonade','lemon','#f7cf1d'],['lime\\b|limeade|7up','lime','#7cc832'],['melba','peach','#ff9270'],['mang','mango','#ffa22b'],['peach|nectarine|apricot|machu','peach','#ff9270'],['watermelon|melancia','watermelon','#ff5168'],['grape\\b','grape','#7a40c4'],['blue ?ra(z|s)|blu pom|blue rush|blue crush|blue ice\\b','raspberry','#2f8df0'],['blueberr|bluephoria|juneberr|saskatoon|breezeberry|berry blue','blueberry','#4467e0'],['raspberr|razzle','raspberry','#e22c70'],['blackberr|cassis','blackberry','#5a348f'],['green apple|sour apple|strong apple|kicked apple|hardcore apple|killer apple|ma[cç][aã] verde|crisp apple','greenapple','#86cc34'],['\\bapple','apple','#e33d43'],['pear\\b','pear','#b5cc3a'],['pineapple','pineapple','#ffc22e'],['colada','cocktail','#ffd873'],['coconut|\\bcoco\\b','coconut','#8fd3e6'],['kiwi','kiwi','#8ccb3a'],['guava','guava','#ff7488'],['dragon ?fruit|dragonberry','dragonfruit','#ee3d96'],['passion ?fruit|passion|curuba','passion','#8a3c98'],['pomegranate|\\bpom\\b','pomegranate','#cf2a48'],['banana','banana','#ffd438'],['cranberr|cran-|lingonberr','redberry','#c9163a'],['plum|fig\\b','plum','#7a3a90'],['(?<!water)melon','melon','#ffb469'],['cucumber|pepino','cucumber','#6dbb63'],['a[cç]a[ií]|superfruit|goji','berries','#5b2c86'],['berr(y|ies|yade)|bangster|razz\\b','berries','#a93cc0'],['blossom|sakura|elderflower|jamaica','blossom','#ff9fc4'],['mocha|chocola\\b|chocolat|ovaltine','chocolate','#7a4527'],['vanilla','vanilla','#f0dca8'],['caramel|toffee|butterscotch','caramel','#c9762b'],['latte|cappuccino|cream and|crème|café|horchata','latte','#c79a6c'],['coffee|espresso|\\bbean\\b|roast|moca|kona|irish blend|triple shot|cold brew','coffee','#6b4027'],['matcha','matcha','#93c25a'],['tea\\b|mate\\b|ginseng|enlighten|pure mind','tea','#7fae4e'],['mint|mojito|menthol','mint','#45c492'],['root beer','rootbeer','#8a4b20'],['cola|kola|coke','cola','#a02a2a'],['ginger','ginger','#dba55a'],['cotton candy','cotton','#ff9ed0'],['gummy ?bear','gummy','#ff6f61'],['gummy|worm|sour strips','worm','#8bd13b'],['swedish fish|gummy fish','fish','#e8383f'],['cotton|candy apple','candy','#ff4f8b'],['bubble|bubblicious|lollipop|swirly|swirl','lolly','#ff6fae'],['ring pop','candy','#ff4f8b'],['\\bcream\\b','sherbet','#ffc08a'],['skittles|starburst|smarties|candy|jolly|sour patch|kiddles|heads','candy','#ff4f8b'],['sherbet|shortcake|strawberries and cream','sherbet','#ff9a5c'],['cake|\\bpie\\b|cobbler','cake','#ff9cc0'],['cookie','cookie','#a8784a'],['marshmallow','marsh','#f6c9da'],['hazelnut|pistachio|almond|nut-up','nut','#a9b86a'],['jalape','pepper','#4fb34a'],['rainbow|rainbro|unicorn|reignbow','rainbow','#7c8cf5'],['snow cone|shaved ice|slush|freez|frozen','snowcone','#58c2f5'],['bombsicle|icicle|ice pop|rocket pop|dream pop|dripsicle|popsicle|creamsicle|bomb ?pop|\\bpop\\b|tropsicle|freedom|merica|white and blue','icepop','#4c8dff'],['punch|sangria|hype sauce|the juice','drop','#f0364f'],['hawaii|tropic|tropik|paradise|island|caribbean|bahama|miami|baja|beach|palm|playa|oasis|exotic|rio\\b|vice','palm','#22b8a6'],['sunrise|sunset|dawn|summer|sun|solaris|del sol|mojave','sun','#ff9d2e'],['iced|\\bice|arctic|frost|frozen|glacier|cryo|winter|cool|blizzard|fresh','ice','#6fd0f7'],['inferno|heat|fire|flam|lava|scorch|fuego|burn|jack.d|ripped|hdz','flame','#ff5a26'],['galax|cosmic|astro|planet|anti gravity|space|retro','planet','#9a63f0'],['star|sparkl','star','#ffcf3d'],['wave|surf|swell|tidal|pacific|pipeline|splash|breeze|aussie|shark|hydro|blue wave|deep','wave','#2ea6e8'],['mimosa|champagne|ros[eéá]\\b|spritz|bellini|cooler|cuba','cocktail','#ffb978'],['witch|midnight|voodoo|phantom|stealth|murder|mystery|eclipse|blackout|haze|night|death|terror','moon','#6c5bd0'],['tiger.?s blood','strawberry','#e8343f'],['orchard','apple','#e33d43'],['whip','sherbet','#ffb0c8'],['herbal','leafy','#58b54a'],['skadattle|sour','candy','#a6dc3c'],['bomb|blast|burst|neon|soda','drop','#ff4fa0'],['king|crown|reign','crown','#e8b030'],['dragon','flame','#e8452f'],['green|greens|leaf','leafy','#58b54a'],['lover|kiss|fling|health|love','heart','#ff4f76'],['guacamole','avocado','#8fb84a']].map(([r,k,c])=>[new RegExp(r,'i'),k,c]);
+const WORDS=[['black ?currant','blackberry','#5a348f'],['rose and lychee','blossom','#f07a9a'],['strawberr|strawbango|frosé','strawberry','#f2405f'],['black cherry','cherry','#8c1740'],['sour cherry|cherr|cherried','cherry','#d9203f'],['blood orange|blood raz','blood','#d6382f'],['grapefruit','grapefruit','#ff7a6e'],['orange|orangeade|orangesicle|tangerine|mandarin|clementine|satsuma|oj\\b|sunnyd','orange','#ff8a1f'],['yuzu|sudachi','yuzu','#e8cf2e'],['pink lemonade','lemon','#ff8fb0'],['lemon|citron|citrus|le-mon|lim[oó]n|ramonade','lemon','#f7cf1d'],['lime\\b|limeade|7up','lime','#7cc832'],['melba','peach','#ff9270'],['mang','mango','#ffa22b'],['peach|nectarine|apricot|machu','peach','#ff9270'],['watermelon|melancia','watermelon','#ff5168'],['grape\\b','grape','#7a40c4'],['blue ?ra(z|s)|blu pom|blue rush|blue crush|blue ice\\b','raspberry','#2f8df0'],['blueberr|bluephoria|juneberr|saskatoon|breezeberry|berry blue','blueberry','#4467e0'],['raspberr|razzle','raspberry','#e22c70'],['blackberr|cassis','blackberry','#5a348f'],['green apple|sour apple|strong apple|kicked apple|hardcore apple|killer apple|ma[cç][aã] verde|crisp apple','greenapple','#86cc34'],['\\bapple','apple','#e33d43'],['pear\\b','pear','#b5cc3a'],['pineapple','pineapple','#ffc22e'],['colada','cocktail','#ffd873'],['coconut|\\bcoco\\b','coconut','#8fd3e6'],['kiwi','kiwi','#8ccb3a'],['guava','guava','#ff7488'],['dragon ?fruit|dragonberry','dragonfruit','#ee3d96'],['passion ?fruit|passion|curuba','passion','#8a3c98'],['pomegranate|\\bpom\\b','pomegranate','#cf2a48'],['banana','banana','#ffd438'],['cranberr|cran-|lingonberr','redberry','#c9163a'],['plum|fig\\b','plum','#7a3a90'],['(?<!water)melon','melon','#ffb469'],['cucumber|pepino','cucumber','#6dbb63'],['a[cç]a[ií]|superfruit|goji','berries','#5b2c86'],['berr(y|ies|yade)|bangster|razz\\b','berries','#a93cc0'],['blossom|sakura|elderflower|jamaica','blossom','#ff9fc4'],['mocha|chocola\\b|chocolat|ovaltine','chocolate','#7a4527'],['vanilla','vanilla','#f0dca8'],['caramel|toffee|butterscotch','caramel','#c9762b'],['latte|cappuccino|cream and|crème|café|horchata','latte','#c79a6c'],['coffee|espresso|\\bbean\\b|roast|moca|kona|irish blend|triple shot|cold brew','coffee','#6b4027'],['matcha','matcha','#93c25a'],['tea\\b|mate\\b|ginseng|enlighten|pure mind','tea','#7fae4e'],['mint|mojito|menthol','mint','#45c492'],['root beer','rootbeer','#8a4b20'],['cola|kola|coke','cola','#a02a2a'],['ginger','ginger','#dba55a'],['cotton candy','cotton','#ff9ed0'],['gummy ?bear','gummy','#ff6f61'],['gummy|worm|sour strips','worm','#8bd13b'],['swedish fish|gummy fish','fish','#e8383f'],['cotton|candy apple','candy','#ff4f8b'],['bubble|bubblicious|lollipop|swirly|swirl','lolly','#ff6fae'],['ring pop','candy','#ff4f8b'],['\\bcream\\b','sherbet','#ffc08a'],['skittles|starburst|smarties|candy|jolly|sour patch|kiddles|heads','candy','#ff4f8b'],['sherbet|shortcake|strawberries and cream','sherbet','#ff9a5c'],['cake|\\bpie\\b|cobbler','cake','#ff9cc0'],['cookie','cookie','#a8784a'],['marshmallow','marsh','#f6c9da'],['hazelnut|pistachio|almond|nut-up','nut','#a9b86a'],['jalape','pepper','#4fb34a'],['rainbow|rainbro|unicorn|reignbow','rainbow','#7c8cf5'],['snow cone|shaved ice|slush|freez|frozen','snowcone','#58c2f5'],['bombsicle|icicle|ice pop|rocket pop|dream pop|dripsicle|popsicle|creamsicle|bomb ?pop|\\bpop\\b|tropsicle|freedom|merica|white and blue','icepop','#4c8dff'],['punch|sangria|hype sauce|the juice','drop','#f0364f'],['hawaii|tropic|tropik|paradise|island|caribbean|bahama|miami|baja|beach|palm|playa|oasis|exotic|rio\\b|vice','palm','#22b8a6'],['sunrise|sunset|dawn|summer|sun|solaris|del sol|mojave','sun','#ff9d2e'],['iced|\\bice|arctic|frost|frozen|glacier|cryo|winter|cool|blizzard|fresh','ice','#6fd0f7'],['inferno|heat|fire|flam|lava|scorch|fuego|burn|jack.d|ripped|hdz','flame','#ff5a26'],['galax|cosmic|astro|planet|anti gravity|space|retro','planet','#9a63f0'],['star|sparkl','star','#ffcf3d'],['wave|surf|swell|tidal|pacific|pipeline|splash|breeze|aussie|shark|hydro|blue wave|deep','wave','#2ea6e8'],['mimosa|champagne|ros[eéá]\\b|spritz|bellini|cooler|cuba','cocktail','#ffb978'],['witch|midnight|voodoo|phantom|stealth|murder|mystery|eclipse|blackout|haze|night|death|terror','moon','#6c5bd0'],['tiger.?s blood','strawberry','#e8343f'],['orchard','apple','#e33d43'],['whip','sherbet','#ffb0c8'],['herbal','leafy','#58b54a'],['skadattle|sour','candy','#a6dc3c'],['bomb|blast|burst|neon|soda','drop','#ff4fa0'],['king|crown|reign','crown','#e8b030'],['dragon','flame','#e8452f'],['green|greens|leaf','leafy','#58b54a'],['lover|kiss|fling|health|love','heart','#ff4f76'],['guacamole','avocado','#8fb84a']].map(([r,k,c])=>[new RegExp(r,'i'),k,c]);
 const HUES=[['ultraviolet|violet|purple','#8a4fe0'],['pink|rosé|rosá|rose','#ff7fae'],['ruby|red\\b|rojo','#e2263f'],['blue|blu\\b|bluc','#2f7df0'],['green','#4fb63c'],['gold|yellow','#efbf2a'],['silver','#aab6c4'],['white','#e9edf5'],['black|dark','#3a3547'],['amber','#f0902a']].map(([r,c])=>[new RegExp(r,'i'),c]);
 /* names that say nothing by themselves */
-const SAY={'zero-ultra-white-monster':['ice','#dfe6ee'],'ultra-sunrise':['orange','#ff9a3c'],'ultra-citron':['lemon','#f2dc3a'],'ultra-violet':['grape','#8a4fe0'],'ultra-paradise':['kiwi','#63c25a'],'ultra-black':['cherry','#3a3547'],'ultra-red':['berries','#d92a3c'],'ultra-blue':['berries','#3f8fe0'],'ultra-gold':['pineapple','#e6b53a'],'ultra-rosa':['blossom','#f59ab8'],'ultra-punk-punch':['drop','#e23a8a'],'pipeline-punch':['guava','#ff7f9b'],'pacific-punch':['drop','#d8393c'],'khaotic':['orange','#ff8a1f'],khaos:['orange','#ff8a1f'],papillon:['peach','#ff9270'],'aussie-style-lemonade':['lemon','#f2cf3a'],'rio-punch':['palm','#7ec8a0'],ripper:['pineapple','#f0b52a'],'m-80':['mango','#f59a2a'],mixxd:['grape','#8a3aa8'],'the-doctor-rossi':['orange','#e8d23a'],assault:['cola','#a02a2a'],'big-black':['coffee','#4a2a18'],'super-dry':['cocktail','#c9a65a'],'killer-b':['berries','#7a40c4'],'maxx-rad-red':['drop','#e2263f'],'nitro-super-dry':['cocktail','#9fb0bf'],'chai-hai':['tea','#c98a4a'],russian:['cocktail','#d8b48a'],'manic-melon':['watermelon','#ff5168'],'green-storm':['leafy','#58b54a'],'original-green':['bolt','#7ad61f'],'red-watermelon':['watermelon','#e8283f'],'yellow-tropical':['palm','#f7c81f'],'coconut-coconut-berry':['coconut','#5cc4e8'],'peach-vibe':['peach','#ff9a80'],'fantasy-vibe':['berries','#c77af0'],'spritz-vibe-summer-edition':['cocktail','#ff9f6b'],'cosmic-stardust':['planet','#a57bf0'],'dream-float':['orange','#ffb27a'],kimade:['kiwi','#a4d455'],'og':['bolt','#9fd6f0'],'orange-kiss':['orange','#ff9540'],'purple-haze':['grape','#8a4fe0'],'guayusa-tropical-punch':['palm','#f0683a'],mana:['drop','#2f7df0'],health:['heart','#e2263f'],'purple-drank':['grape','#8a4fe0'],'shiny-splash':['drop','#4cc7e8'],'cat-spray-mewgenics':['fish','#c9a65a'],'og-gummybear':['gummy','#e85a5a'],'dino-egg':['leafy','#6fc06a'],'galaxy-fish':['fish','#7a63f0'],aftershock:['berries','#8a3aa8'],radical:['star','#ff6fae'],'ice-cool':['ice','#6fd0f7'],multivitamin:['orange','#ff9a3c'],'ruby-red':['grapefruit','#ff6f7d'],'true-blu':['raspberry','#2f7df0'],'true-blue':['raspberry','#2f7df0'],blucozade:['drop','#2f7df0'],'blue-demon':['raspberry','#2f7df0'],'original-blue-rebel':['drop','#58b6f0'],'sugar-free-blue-rebel':['drop','#58b6f0'],'pink-drip':['strawberry','#ff7fae'],'wicked-blue-citrus':['lemon','#2f7df0'],'strawberries-and-cream':['strawberry','#f2405f'],'pump-n-grind':['drop','#ff8a1f'],'winter-fig-apple':['plum','#8a3a60'],'winter-pistachio-and-berries':['nut','#a9b86a'],'sour-heads':['candy','#a6dc3c'],'rojo-tea':['redberry','#d9324a'],'white-dragon-tea':['tea','#cfe0a8'],'lando-norris-zero-sugar':['melon','#d3e04a'],'lewis-hamilton':['peach','#a05be0'],'lewis-hamilton-zero-sugar':['peach','#a05be0'],'ultra-fantasy-ruby-red':['grapefruit','#e2263f'],'super-soda':['cola','#8a4bd0'],classic:null,oronamin:['bolt','#e0a020']};
+const SAY={'ragin-gummy-fish':['fish','#e8383f'],'white-gummi-bear':['gummy','#dfe4ee'],'battle-juice':['drop','#e2563f'],'sage-mode-naruto':['leafy','#e8873a'],'hack-n-slash':['drop','#d9324a'],'rasengan-naruto':['wave','#3fa0f0'],'gear5':['sun','#c9a9f0'],'super-saiyan-3':['star','#ffc22e'],'domain-expansion':['planet','#4a3fa8'],'sukuna-s-finger':['drop','#c9344a'],'prison-realm':['moon','#5a5f9a'],'idle-transfiguration':['drop','#5cc0c8'],'rabbits-escape':['marsh','#e8c8d8'],'devil-hunter':['flame','#e2563f'],'miku-sweet-melodies':['heart','#38c4c0'],'los-angeles-aura':['palm','#ff8f6b'],'angry-army-ammunition':['flame','#7a8a3f'],'ashura':['flame','#8a3fc4'],'vox-machina':['crown','#b0893a'],'gundam-msm-310n':['star','#5f86c8'],'megaman-rush':['star','#e2563f'],'dimension-dance':['planet','#e05ac0'],'glitch-mix':['bolt','#48d0a0'],'dust-of-deliciousness':['star','#d9a8f0'],'good-guys':['heart','#e8653a'],'dream-demon':['moon','#8f3a3f'],'naranjita':['orange','#ff8a1f'],'pog-juice':['passion','#ff9a4a'],'onions-waffles':['cookie','#e0b060'],'eclipse':['moon','#4a4568'],'mad-love':['heart','#e23a6a'],'snow-storm':['ice','#9fd0f0'],'radiant-rush':['sun','#ffb52e'],'galaxy-rush':['planet','#7a5cf0'],'graveyard-dirt':['chocolate','#6b4a34'],'grandma-s-ashes':['drop','#9aa0ac'],'vi-gg':['star','#e8609a'],'red-40':['drop','#e2263f'],'waifu-candy':['heart','#ff8fc0'],'lychee':['blossom','#f5a3b8'],'original-ramune':['drop','#6fc4f0'],'calamansi':['lime','#a8cc3a'],'swallowtail-taro':['marsh','#b59ae0'],'taro-bubble-tea':['marsh','#b59ae0'],'pumpkin-chai':['tea','#e0893a'],'krampus-eggnog':['latte','#efd9a0'],'moo-moo-milk':['marsh','#dfe6f2'],'mai-tai':['cocktail','#ff8a4a'],'sweet-hearts':['heart','#ff7fae'],'sleighing-sorbet':['ice','#e87aa8'],'hawg-sweat':['drop','#f08fae'],'gamer-girl-sweat':['drop','#f59ab8'],'mofoe-juice':['drop','#8a5cf0'],'asylum-juice':['drop','#8bc34a'],'zombie-blood':['drop','#7ac04a'],'ecto-plasm':['drop','#6fdc5a'],'evan-fruit-recruit':['drop','#ff7a4a'],'fox-fluff-rush':['candy','#ff9a4a'],'fairy-elixir':['star','#d59af0'],'angel-s-tears':['drop','#a8d4f5'],'crimson-abyss':['drop','#b0203a'],'wolfsbane':['moon','#6a5ab8'],'belladonna-s-bane':['berries','#5a2f7a'],'champion-s-boost':['crown','#e6b53a'],'heart-of-the-empress-elixir':['heart','#d9324a'],'tiger-blood':['drop','#e8483f'],'tiger-s-blood':['drop','#e8483f'],'loch-ness-lake-water':['wave','#3f9a9a'],'prototype-001':['bolt','#58b6f0'],'bloodfrost':['ice','#d95a78'],'white-mystery':['star','#cfd6e6'],'deep-sea-treasure':['wave','#2f7dc8'],'dragon-juice':['dragonfruit','#ee3d96'],'cosmic-crush':['planet','#7a5cf0'],'space-mangos':['mango','#ffa22b'],'zero-ultra-white-monster':['ice','#dfe6ee'],'ultra-sunrise':['orange','#ff9a3c'],'ultra-citron':['lemon','#f2dc3a'],'ultra-violet':['grape','#8a4fe0'],'ultra-paradise':['kiwi','#63c25a'],'ultra-black':['cherry','#3a3547'],'ultra-red':['berries','#d92a3c'],'ultra-blue':['berries','#3f8fe0'],'ultra-gold':['pineapple','#e6b53a'],'ultra-rosa':['blossom','#f59ab8'],'ultra-punk-punch':['drop','#e23a8a'],'pipeline-punch':['guava','#ff7f9b'],'pacific-punch':['drop','#d8393c'],'khaotic':['orange','#ff8a1f'],khaos:['orange','#ff8a1f'],papillon:['peach','#ff9270'],'aussie-style-lemonade':['lemon','#f2cf3a'],'rio-punch':['palm','#7ec8a0'],ripper:['pineapple','#f0b52a'],'m-80':['mango','#f59a2a'],mixxd:['grape','#8a3aa8'],'the-doctor-rossi':['orange','#e8d23a'],assault:['cola','#a02a2a'],'big-black':['coffee','#4a2a18'],'super-dry':['cocktail','#c9a65a'],'killer-b':['berries','#7a40c4'],'maxx-rad-red':['drop','#e2263f'],'nitro-super-dry':['cocktail','#9fb0bf'],'chai-hai':['tea','#c98a4a'],russian:['cocktail','#d8b48a'],'manic-melon':['watermelon','#ff5168'],'green-storm':['leafy','#58b54a'],'original-green':['bolt','#7ad61f'],'red-watermelon':['watermelon','#e8283f'],'yellow-tropical':['palm','#f7c81f'],'coconut-coconut-berry':['coconut','#5cc4e8'],'peach-vibe':['peach','#ff9a80'],'fantasy-vibe':['berries','#c77af0'],'spritz-vibe-summer-edition':['cocktail','#ff9f6b'],'cosmic-stardust':['planet','#a57bf0'],'dream-float':['orange','#ffb27a'],kimade:['kiwi','#a4d455'],'og':['bolt','#9fd6f0'],'orange-kiss':['orange','#ff9540'],'purple-haze':['grape','#8a4fe0'],'guayusa-tropical-punch':['palm','#f0683a'],mana:['drop','#2f7df0'],health:['heart','#e2263f'],'purple-drank':['grape','#8a4fe0'],'shiny-splash':['drop','#4cc7e8'],'cat-spray-mewgenics':['fish','#c9a65a'],'og-gummybear':['gummy','#e85a5a'],'dino-egg':['leafy','#6fc06a'],'galaxy-fish':['fish','#7a63f0'],aftershock:['berries','#8a3aa8'],radical:['star','#ff6fae'],'ice-cool':['ice','#6fd0f7'],multivitamin:['orange','#ff9a3c'],'ruby-red':['grapefruit','#ff6f7d'],'true-blu':['raspberry','#2f7df0'],'true-blue':['raspberry','#2f7df0'],blucozade:['drop','#2f7df0'],'blue-demon':['raspberry','#2f7df0'],'original-blue-rebel':['drop','#58b6f0'],'sugar-free-blue-rebel':['drop','#58b6f0'],'pink-drip':['strawberry','#ff7fae'],'wicked-blue-citrus':['lemon','#2f7df0'],'strawberries-and-cream':['strawberry','#f2405f'],'pump-n-grind':['drop','#ff8a1f'],'winter-fig-apple':['plum','#8a3a60'],'winter-pistachio-and-berries':['nut','#a9b86a'],'sour-heads':['candy','#a6dc3c'],'rojo-tea':['redberry','#d9324a'],'white-dragon-tea':['tea','#cfe0a8'],'lando-norris-zero-sugar':['melon','#d3e04a'],'lewis-hamilton':['peach','#a05be0'],'lewis-hamilton-zero-sugar':['peach','#a05be0'],'ultra-fantasy-ruby-red':['grapefruit','#e2263f'],'super-soda':['cola','#8a4bd0'],classic:null,oronamin:['bolt','#e0a020']};
 
 /* shape, body color ("f" is the flavor's color, "p" a pale tint of it), pattern, the brand's own accent and picture for plain originals */
-const LOOK={'monster-energy':'tall #17181c claw #7ad61f','red-bull':'mini #1f4aa0 tilt #cfd8e2',celsius:'slim #fbfbfb wave #ff8a1f','alani-nu':'slim p splash #ff8fc0',ghost:'tall p drip #7fd0f0','c4-energy':'tall #1b1b1f slash #ffd21f',rockstar:'tall #15151a rays #f0c02e star',reign:'tall #121318 shard #e8c23a crown',bang:'tall #17171c splash #e2263f',nos:'tall #1b4fb0 slash #ff8a1f','prime-energy':'slim f half #4c8dff','5-hour-energy':'shot f band #e2263f','mtn-dew':'tall #1c3a1f shard #a4dc1f',starbucks:'tall #efe3d0 wave #2f7d55 coffee','full-throttle':'tall #1a1a1e slash #e2263f flame',flrt:'slim p dots #ff7fae heart','dutch-bros-rebel':'slim #22468f wave #58b6f0','zoa':'slim #1d1f24 rays #f0a83a sun','bucked-up':'tall #17181c shard #e2263f','ryse-fuel':'tall p drip #ff8a1f','3d-energy':'tall #fafafa half #2f7df0','raze-energy':'tall f shard #22b8a6','gorilla-mind':'tall #1b1b20 band #8bd13b',redcon1:'tall #20242a band #d9382f',accelerator:'slim #f7f7f7 slash #ff8a1f','a-shoc':'tall #f4f4f4 slash #e2263f','goat-fuel':'slim #1b1b1f rays #e6b53a','1st-phorm-energy':'tall #1a1c22 band #2f7df0','amino-energy':'slim #fafafa splash #ff5168','jocko-fuel':'slim #22262a band #b8c4cc','black-rifle-energy':'tall #23261f half #b89a5a','bloom-sparkling-energy':'slim p dots #8fcf7a',gorgie:'slim p wave #ff8fc0','lost-and-found':'slim p half #ffb052','gatorade-fast-twitch':'bottle f slash #ff7a1f','fitaid-energy':'slim #fafafa half #7cc832',xyience:'tall #1a1a20 wave #6fd0f7',zipfizz:'stick f dots #ff8a1f','liquid-i-v-energy':'stick p wave #2f7df0','g-fuel':'tall #17171c shard #3fc0f0','gamer-supps':'tub #1b1b22 splash #ff7fae','sneak-energy':'tall #17171c tilt #ff4f6a','rogue-energy':'tall #191a22 slash #2fb8d8','bawls-guarana':'bottle #2a5fc0 dots #8fc0ff','mana-energy-potion':'shot f band #2f7df0','liquid-death-energy':'tall #f5f1e6 drip #1c1c1f','v8-energy':'mini f band #7cc832','yerba-madre-guayaki':'tall #f0cf4a rays #3f9a4c tea',yachak:'tall #1f3a2c wave #7fae4e tea','zevia-energy':'tall #fafafa band #7ad0a8',hiball:'tall #f2f5f7 dots #58c2f5 drop',uptime:'slim #20242c slash #f7cf1d lemon','arizona-energy':'tall #2a6f8f rays #ffb052 leafy',venom:'tall #1a1a1d tilt #e2263f','rip-it':'tall #1d1d20 rays #e2263f','xs-energy':'mini #f7f7f7 slash #e2263f','mio-energy':'shot f half #2f7df0','sambazon-energy':'slim #3c1f5c wave #a93cc0 berries',aspire:'slim #fafafa wave #e23a8a',bing:'slim #f4f4f6 dots #8c1740','dna-energy':'tall #1d1f26 wave #8bd13b',runa:'slim #f4efe2 wave #3f9a4c leafy','steaz-energy':'slim #f2f4e6 half #58b54a tea','kirkland-signature-energy':'tall #f7f7f7 half #e2263f','red-thunder-aldi':'mini #c5d0dc slash #d9243a','liquid-ice':'mini #2f6fd0 shard #bfe6ff ice','go-fast':'mini #20242c slash #e2263f','rowdy-energy':'tall #18191d claw #ffd21f','coca-cola-energy':'slim #d8182c wave #f7f7f7 cola',redline:'tall #1a1a1d slash #e2263f',jolt:'tall #c3ccd6 shard #e2263f','sobe-adrenaline-rush':'mini #1d1d22 tilt #e6b53a','no-fear':'tall #17171b shard #d9382f','lost-energy':'tall #1a1a1f wave #58b6f0','crunk':'tall #15151a rays #e6b53a pomegranate','cocaine-energy':'mini #e2263f half #fafafa','tab-energy':'slim #ff6fae dots #ffd3e4 heart',verve:'mini #f08a24 rays #ffe08a orange',spike:'mini #1a1a1d shard #e2263f',guru:'slim #f7f5ee rays #e2263f leafy','beaver-buzz':'tall #2a4f9a band #ffd21f',vive100:'mini #1a1a1d slash #ff8a1f',volt:'bottle f shard #ffd438',baly:'tall #1a1a1f splash #7ad61f','tnt-energy':'tall #1c1c1f shard #e2263f flame','fusion-energy':'mini #1c2c6a wave #e2263f',ciclon:'mini #1a4f8a tilt #ffd438',lucozade:'bottle f wave #ff8a1f orange',relentless:'tall #1a1a1c rays #c9a65a',"boost-uk":'mini #2450b0 slash #ffd21f',emerge:'mini #1f6fb8 wave #ff8a1f','pwr-bru':'tall #1b1d24 shard #ff7a1f','rubicon-raw':'tall f splash #e2263f',burn:'mini #17171a shard #ff4a1f flame','hell-energy':'mini #1a1a1d tilt #e2263f flame',nocco:'slim #fafafa band #2fb8d8','28-black':'mini #17171b dots #8a3c98 berries',effect:'mini #20242c wave #58b6f0','club-mate':'bottle #7a4a1f band #f0c02e tea','rhino-s':'mini #d9202c slash #f0c02e','mad-croc':'mini #1b1c1e shard #f7c81f',bullit:'mini #c3ccd6 slash #2450b0','power-horse':'mini #1f3f8f tilt #cfd8e2','s-budget-energy':'mini #f04a28 band #fafafa',battery:'tall #1b1b1e band #ffb52e',cult:'mini #111114 rays #e2263f','tiger-energy':'mini #17171a claw #ff8a1f','black-energy':'mini #141416 half #c9a65a',dzik:'tall #17181b shard #e2263f','big-shock':'tall #1b1c22 rays #7ad61f','semtex':'mini #17181c rays #e2263f','bomba':'shot #b3142a rays #ffd21f','xl-energy':'mini #d8dde4 slash #2450b0','crazy-tiger':'mini #f08a24 claw #17171a','adrenaline-rush':'tall #17171a tilt #e6b53a',zone:'tall #22185a shard #b03af0 planet',raizin:'tall #17171b shard #ffb52e','real-gold':'slim #f0b41f rays #d9243a','oronamin-c':'vial #f4f0e2 band #d9243a orange',lipovitan:'vial #f4f0e2 band #d98a14','dekavita-c':'vial #f4f0e2 band #f0a020 lemon',dodekamin:'bottle #f0b41f slash #17171b','chocola-bb':'vial #f7f2ee dots #ff7fae heart',kiiva:'tall #e8c23a slash #1b3a8f',regain:'mini #2f5fc0 band #ffd438','miracle-energy-v':'vial #f7f2ee slash #ff8a1f',hot6:'mini #2b5fd0 shard #7fd8ff ice',bacchus:'vial #f4efe0 band #1f5fb0 leafy','krating-daeng':'mini #e0ab2a slash #d9243a',carabao:'mini #17181b tilt #e2263f','m-150':'vial #f7f2dc band #d9243a',shark:'mini #1f5fb0 tilt #f7f7f7 wave',sting:'bottle f shard #e2263f',cobra:'bottle f wave #f0b41f','extra-joss':'stick #f7d53a slash #d9243a','kuku-bima':'stick #f7f2dc band #d98a14 ginger','number-1':'bottle #f0b41f slash #d9243a',warrior:'mini #1a1a1d slash #d9243a','eastroc-super-drink':'bottle #f2c21f band #d9243a','hi-tiger':'mini #e8b52a claw #17171a',tzinga:'mini f wave #7cc832','thums-up-charged':'mini #1a3f9a slash #e2263f cola','v-energy':'mini #3fae3a slash #f7f7f7 leafy',mother:'tall #17171b shard #e2263f','musashi-energy':'tall #16171b slash #e2263f','lift-plus':'mini #f7d53a rays #3fae3a lemon','demon-energy':'mini #17171a claw #e2263f flame','live':'mini #f7f7f7 rays #e2263f','red-eye':'mini #c3142a dots #ffd3d3 redberry',predator:'tall f claw #17171a','dragon-energy':'tall #17171b shard #3fae3a flame',score:'tall #1a1b1f slash #e2263f',fearless:'mini #17171b wave #e2263f'};
-const LINE={'monster-energy':{Ultra:'tall p claw',Juice:'tall f claw',Java:'tall #3a2418 wave #9a6a40 coffee','Caffé and Espresso':'bottle #3a2418 wave',Rehab:'tall #1c1d20 drip',Hydro:'bottle f wave #58c2f5 drop','Dragon Tea':'tall #20201c rays','Muscle Monster':'tall #2a2a2e band'},'red-bull':{Editions:'mini f tilt',Seasonal:'mini p tilt','Editions Sugarfree':'mini f band'},celsius:{'Fizz Free':'slim #fbfbfb half',Essentials:'tall #1b1c20 wave',Heat:'tall #1c1c1f half',Vibe:'slim p wave','On-The-Go sticks':'stick #fbfbfb wave'},'c4-energy':{Performance:'tall f slash',Collabs:'tall f shard',Ultimate:'tall #1b1b1f shard','Smart Energy':'slim #f7f7f7 half'},ghost:{Collabs:'tall f drip'},rockstar:{'Pure Zero':'tall #dfe4ea rays',Punched:'tall f rays',Recovery:'tall p rays',Focus:'slim #20242c wave',Juiced:'tall f splash','Super Sours':'tall #1a1a1f drip',Baja:'tall f wave',Freeze:'tall p shard','Refresh and Sparkling':'slim #fafafa wave',Organic:'tall #f2efe2 half','Roasted coffee':'tall #3a2418 wave','First Start':'slim f band',Revolt:'tall #23232a slash'},reign:{Storm:'slim #f7f7f7 wave',Inferno:'tall #2a0f12 rays'},bang:{'Sweet Tea':'tall f half','Keto Coffee':'slim #3a2418 wave','Caffeine Free':'tall #f2f2f4 splash'},'5-hour-energy':{Cans:'tall #18191c band'},'mtn-dew':{Kickstart:'tall #17191c tilt','Game Fuel cans':'tall #1a1b1f shard','Rise and Energy':'slim f rays',AMP:'tall #1b1d1f slash'},starbucks:{'Tripleshot Energy':'tall #2a1c14 band',Baya:'slim f splash'},'g-fuel':{Tubs:'tub #17171c shard'},guru:{Zero:'slim f rays'},lucozade:{Alert:'mini #1c1d22 slash'},'hell-energy':{'Ice Coffee':'mini #4a2e1c wave'},'yerba-madre-guayaki':{Sparkling:'slim #f4efe0 rays'}};
+const LOOK={'monster-energy':'tall #17181c claw #7ad61f','red-bull':'mini #1f4aa0 tilt #cfd8e2',celsius:'slim #fbfbfb wave #ff8a1f','alani-nu':'slim p splash #ff8fc0',ghost:'tall p drip #7fd0f0','c4-energy':'tall #1b1b1f slash #ffd21f',rockstar:'tall #15151a rays #f0c02e star',reign:'tall #121318 shard #e8c23a crown',bang:'tall #17171c splash #e2263f',nos:'tall #1b4fb0 slash #ff8a1f','prime-energy':'slim f half #4c8dff','5-hour-energy':'shot f band #e2263f','mtn-dew':'tall #1c3a1f shard #a4dc1f',starbucks:'tall #efe3d0 wave #2f7d55 coffee','full-throttle':'tall #1a1a1e slash #e2263f flame',flrt:'slim p dots #ff7fae heart','dutch-bros-rebel':'slim #22468f wave #58b6f0','zoa':'slim #1d1f24 rays #f0a83a sun','bucked-up':'tall #17181c shard #e2263f','ryse-fuel':'tall p drip #ff8a1f','3d-energy':'tall #fafafa half #2f7df0','raze-energy':'tall f shard #22b8a6','gorilla-mind':'tall #1b1b20 band #8bd13b',redcon1:'tall #20242a band #d9382f',accelerator:'slim #f7f7f7 slash #ff8a1f','a-shoc':'tall #f4f4f4 slash #e2263f','goat-fuel':'slim #1b1b1f rays #e6b53a','1st-phorm-energy':'tall #1a1c22 band #2f7df0','amino-energy':'slim #fafafa splash #ff5168','jocko-fuel':'slim #22262a band #b8c4cc','black-rifle-energy':'tall #23261f half #b89a5a','bloom-sparkling-energy':'slim p dots #8fcf7a',gorgie:'slim p wave #ff8fc0','lost-and-found':'slim p half #ffb052','gatorade-fast-twitch':'bottle f slash #ff7a1f','fitaid-energy':'slim #fafafa half #7cc832',xyience:'tall #1a1a20 wave #6fd0f7',zipfizz:'stick f dots #ff8a1f','liquid-i-v-energy':'stick p wave #2f7df0','g-fuel':'tall #17171c shard #3fc0f0','gamer-supps':'tub #1b1b22 splash #ff7fae','advanced-gg':'tub #f3f4f8 wave #7b6cf0','sneak-energy':'tall #17171c tilt #ff4f6a','rogue-energy':'tub #191a22 slash #2fb8d8','bawls-guarana':'bottle #2a5fc0 dots #8fc0ff','mana-energy-potion':'shot f band #2f7df0','liquid-death-energy':'tall #f5f1e6 drip #1c1c1f','v8-energy':'mini f band #7cc832','yerba-madre-guayaki':'tall #f0cf4a rays #3f9a4c tea',yachak:'tall #1f3a2c wave #7fae4e tea','zevia-energy':'tall #fafafa band #7ad0a8',hiball:'tall #f2f5f7 dots #58c2f5 drop',uptime:'slim #20242c slash #f7cf1d lemon','arizona-energy':'tall #2a6f8f rays #ffb052 leafy',venom:'tall #1a1a1d tilt #e2263f','rip-it':'tall #1d1d20 rays #e2263f','xs-energy':'mini #f7f7f7 slash #e2263f','mio-energy':'shot f half #2f7df0','sambazon-energy':'slim #3c1f5c wave #a93cc0 berries',aspire:'slim #fafafa wave #e23a8a',bing:'slim #f4f4f6 dots #8c1740','dna-energy':'tall #1d1f26 wave #8bd13b',runa:'slim #f4efe2 wave #3f9a4c leafy','steaz-energy':'slim #f2f4e6 half #58b54a tea','kirkland-signature-energy':'tall #f7f7f7 half #e2263f','red-thunder-aldi':'mini #c5d0dc slash #d9243a','liquid-ice':'mini #2f6fd0 shard #bfe6ff ice','go-fast':'mini #20242c slash #e2263f','rowdy-energy':'tall #18191d claw #ffd21f','coca-cola-energy':'slim #d8182c wave #f7f7f7 cola',redline:'tall #1a1a1d slash #e2263f',jolt:'tall #c3ccd6 shard #e2263f','sobe-adrenaline-rush':'mini #1d1d22 tilt #e6b53a','no-fear':'tall #17171b shard #d9382f','lost-energy':'tall #1a1a1f wave #58b6f0','crunk':'tall #15151a rays #e6b53a pomegranate','cocaine-energy':'mini #e2263f half #fafafa','tab-energy':'slim #ff6fae dots #ffd3e4 heart',verve:'mini #f08a24 rays #ffe08a orange',spike:'mini #1a1a1d shard #e2263f',guru:'slim #f7f5ee rays #e2263f leafy','beaver-buzz':'tall #2a4f9a band #ffd21f',vive100:'mini #1a1a1d slash #ff8a1f',volt:'bottle f shard #ffd438',baly:'tall #1a1a1f splash #7ad61f','tnt-energy':'tall #1c1c1f shard #e2263f flame','fusion-energy':'mini #1c2c6a wave #e2263f',ciclon:'mini #1a4f8a tilt #ffd438',lucozade:'bottle f wave #ff8a1f orange',relentless:'tall #1a1a1c rays #c9a65a',"boost-uk":'mini #2450b0 slash #ffd21f',emerge:'mini #1f6fb8 wave #ff8a1f','pwr-bru':'tall #1b1d24 shard #ff7a1f','rubicon-raw':'tall f splash #e2263f',burn:'mini #17171a shard #ff4a1f flame','hell-energy':'mini #1a1a1d tilt #e2263f flame',nocco:'slim #fafafa band #2fb8d8','28-black':'mini #17171b dots #8a3c98 berries',effect:'mini #20242c wave #58b6f0','club-mate':'bottle #7a4a1f band #f0c02e tea','rhino-s':'mini #d9202c slash #f0c02e','mad-croc':'mini #1b1c1e shard #f7c81f',bullit:'mini #c3ccd6 slash #2450b0','power-horse':'mini #1f3f8f tilt #cfd8e2','s-budget-energy':'mini #f04a28 band #fafafa',battery:'tall #1b1b1e band #ffb52e',cult:'mini #111114 rays #e2263f','tiger-energy':'mini #17171a claw #ff8a1f','black-energy':'mini #141416 half #c9a65a',dzik:'tall #17181b shard #e2263f','big-shock':'tall #1b1c22 rays #7ad61f','semtex':'mini #17181c rays #e2263f','bomba':'shot #b3142a rays #ffd21f','xl-energy':'mini #d8dde4 slash #2450b0','crazy-tiger':'mini #f08a24 claw #17171a','adrenaline-rush':'tall #17171a tilt #e6b53a',zone:'tall #22185a shard #b03af0 planet',raizin:'tall #17171b shard #ffb52e','real-gold':'slim #f0b41f rays #d9243a','oronamin-c':'vial #f4f0e2 band #d9243a orange',lipovitan:'vial #f4f0e2 band #d98a14','dekavita-c':'vial #f4f0e2 band #f0a020 lemon',dodekamin:'bottle #f0b41f slash #17171b','chocola-bb':'vial #f7f2ee dots #ff7fae heart',kiiva:'tall #e8c23a slash #1b3a8f',regain:'mini #2f5fc0 band #ffd438','miracle-energy-v':'vial #f7f2ee slash #ff8a1f',hot6:'mini #2b5fd0 shard #7fd8ff ice',bacchus:'vial #f4efe0 band #1f5fb0 leafy','krating-daeng':'mini #e0ab2a slash #d9243a',carabao:'mini #17181b tilt #e2263f','m-150':'vial #f7f2dc band #d9243a',shark:'mini #1f5fb0 tilt #f7f7f7 wave',sting:'bottle f shard #e2263f',cobra:'bottle f wave #f0b41f','extra-joss':'stick #f7d53a slash #d9243a','kuku-bima':'stick #f7f2dc band #d98a14 ginger','number-1':'bottle #f0b41f slash #d9243a',warrior:'mini #1a1a1d slash #d9243a','eastroc-super-drink':'bottle #f2c21f band #d9243a','hi-tiger':'mini #e8b52a claw #17171a',tzinga:'mini f wave #7cc832','thums-up-charged':'mini #1a3f9a slash #e2263f cola','v-energy':'mini #3fae3a slash #f7f7f7 leafy',mother:'tall #17171b shard #e2263f','musashi-energy':'tall #16171b slash #e2263f','lift-plus':'mini #f7d53a rays #3fae3a lemon','demon-energy':'mini #17171a claw #e2263f flame','live':'mini #f7f7f7 rays #e2263f','red-eye':'mini #c3142a dots #ffd3d3 redberry',predator:'tall f claw #17171a','dragon-energy':'tall #17171b shard #3fae3a flame',score:'tall #1a1b1f slash #e2263f',fearless:'mini #17171b wave #e2263f'};
+const LINE={'monster-energy':{Ultra:'tall p claw',Juice:'tall f claw',Java:'tall #3a2418 wave #9a6a40 coffee','Caffé and Espresso':'bottle #3a2418 wave',Rehab:'tall #1c1d20 drip',Hydro:'bottle f wave #58c2f5 drop','Dragon Tea':'tall #20201c rays','Muscle Monster':'tall #2a2a2e band'},'red-bull':{Editions:'mini f tilt',Seasonal:'mini p tilt','Editions Sugarfree':'mini f band'},celsius:{'Fizz Free':'slim #fbfbfb half',Essentials:'tall #1b1c20 wave',Heat:'tall #1c1c1f half',Vibe:'slim p wave','On-The-Go sticks':'stick #fbfbfb wave'},'c4-energy':{Performance:'tall f slash',Collabs:'tall f shard',Ultimate:'tall #1b1b1f shard','Smart Energy':'slim #f7f7f7 half'},ghost:{Collabs:'tall f drip'},rockstar:{'Pure Zero':'tall #dfe4ea rays',Punched:'tall f rays',Recovery:'tall p rays',Focus:'slim #20242c wave',Juiced:'tall f splash','Super Sours':'tall #1a1a1f drip',Baja:'tall f wave',Freeze:'tall p shard','Refresh and Sparkling':'slim #fafafa wave',Organic:'tall #f2efe2 half','Roasted coffee':'tall #3a2418 wave','First Start':'slim f band',Revolt:'tall #23232a slash'},reign:{Storm:'slim #f7f7f7 wave',Inferno:'tall #2a0f12 rays'},bang:{'Sweet Tea':'tall f half','Keto Coffee':'slim #3a2418 wave','Caffeine Free':'tall #f2f2f4 splash'},'5-hour-energy':{Cans:'tall #18191c band'},'mtn-dew':{Kickstart:'tall #17191c tilt','Game Fuel cans':'tall #1a1b1f shard','Rise and Energy':'slim f rays',AMP:'tall #1b1d1f slash'},starbucks:{'Tripleshot Energy':'tall #2a1c14 band',Baya:'slim f splash'},'g-fuel':{Tubs:'tub #17171c shard'},'gamer-supps':{Creators:'tub f splash',Collabs:'tub p splash',Older:'tub #e9e9ee splash',Cans:'slim #1b1b22 splash'},'rogue-energy':{Extreme:'tub #3a0f14 slash',Hydration:'tub p slash'},'advanced-gg':{Focus:'tub #1c1b2b wave',Hydration:'tub p half'},guru:{Zero:'slim f rays'},lucozade:{Alert:'mini #1c1d22 slash'},'hell-energy':{'Ice Coffee':'mini #4a2e1c wave'},'yerba-madre-guayaki':{Sparkling:'slim #f4efe0 rays'}};
 
 /* ---- color helpers ---- */
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hex=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
@@ -836,7 +444,7 @@ const DEFS=`<radialGradient id="c-lid" cx=".5" cy=".3"><stop offset="0" stop-col
 /* ---- reading a flavor ---- */
 const hash=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
 function read(b,f,own,pic0){
-  const id=f.id,nm=f.name,key=Object.keys(SAY).find(k=>SAY[k]&&(id===k||id.endsWith('-'+k)));
+  const id=f.id,nm=f.note||f.name,key=!f.note&&Object.keys(SAY).find(k=>SAY[k]&&(id===k||id.endsWith('-'+k)));
   if(key)return {pics:[SAY[key][0]],color:SAY[key][1],known:true};
   const hit=[];for(const [r,k,c] of WORDS){const m=r.exec(nm);if(m&&!hit.some(h=>h.k===k||(m.index>=h.i&&m.index<h.i+h.n)))hit.push({k,c,i:m.index,n:m[0].length})}
   hit.sort((x,y)=>x.i-y.i);if(hit.length>1&&!/greens/i.test(nm)){const g=hit.findIndex(h=>h.k==='leafy');if(g>=0)hit.splice(g,1)}if(hit.length>1&&/sour /i.test(nm)&&hit[0].k==='candy'&&!/candy|heads|patch/i.test(nm))hit.shift();const hue=HUES.find(([r])=>r.test(nm));
@@ -920,7 +528,7 @@ const BASE=[]; {
     if(!l.trim())continue;
     if(l[0]==='#'){const [n,g]=l.slice(1).split('|').map(s=>s.trim());b={id:slug(n),name:n,g,f:[]};BASE.push(b);continue}
     const i=l.indexOf(':'),ln=l.slice(0,i).trim(),line=ln==='-'?'':ln;
-    for(const f of l.slice(i+1).split(';'))b.f.push({id:slug(line+' '+f),name:f.trim(),line});
+    for(const x of l.slice(i+1).split(';')){const [f,note]=x.split('=').map(t=>t.trim());b.f.push({id:slug(line+' '+f),name:f,line,note})}
   }
 }
 const byId=Object.fromEntries(BASE.map(b=>[b.id,b]));
@@ -1064,7 +672,7 @@ function build(q){
   const name=f?f.name:b.name,L=name.length,longest=Math.max(...name.split(' ').map(w=>w.length)),w=deck.clientWidth-40,fs=Math.min(w/440*(L<=13?46:L<=22?37:L<=34?30:25),w/(longest*.78));el.style.setProperty('--fs',Math.max(17,fs).toFixed(1)+'px');
   if(f){
     const p=M.pics,pic=i=>`<svg class="fr" viewBox="-22 -22 44 44" aria-hidden="true">${Cans.PIC[p[i]||p[0]]()}</svg>`;
-    el.innerHTML=`<div class="hd"><b>${esc(b.name)}</b><span>${n} of ${all.length}<i> rated</i></span></div><div class="art">${photo(b,f)?'':pic(0)+pic(1)}${can(b,f,'',1)}</div><h2>${esc(name)}</h2><p class="ln">${esc(f.line)}</p><div class="st"></div>`;
+    el.innerHTML=`<div class="hd"><b>${esc(b.name)}</b><span>${n} of ${all.length}<i> rated</i></span></div><div class="art">${photo(b,f)?'':pic(0)+pic(1)}${can(b,f,'',1)}</div><h2>${esc(name)}</h2><p class="ln">${esc(f.note||f.line)}</p><div class="st"></div>`;
     if(mayPhoto())el.insertAdjacentHTML('beforeend',`<button class="cam" aria-label="Use my own photo of this can">${use('cam')}</button>`);const cm=el.querySelector('.cam');if(cm)cm.onclick=()=>askPhoto(b,f);
     el.st=stars(el.querySelector('.st'),v=>{learned();rate(v,true)},hinted?'':'Drag right to fill the stars');el.st.show(rateOf(b.id,f.id));
   }else{
@@ -1193,7 +801,7 @@ $('many').onclick=$('clear').onclick=()=>sweep();
 
 /* ---- all drinks tab ---- */
 const X=use('bin');
-const row=(b,f,showB)=>{const v=rateOf(b.id,f.id);return `<li><button class="go" data-r="${esc(b.id)}/${esc(f.id)}">${can(b,f)}<span>${esc(f.name)}${showB?`<small>${esc(b.name)}${f.line?', '+esc(f.line):''}</small>`:''}</span><em${v?' class="v"':''}>${v||(view?'':'Rate')}</em></button><button class="x ed" data-k="${esc(b.id)}/${esc(f.id)}" aria-label="Delete ${esc(f.name)}">${X}</button></li>`};
+const row=(b,f,showB)=>{const v=rateOf(b.id,f.id);return `<li><button class="go" data-r="${esc(b.id)}/${esc(f.id)}">${can(b,f)}<span>${esc(f.name)}${showB?`<small>${esc(b.name)}${f.line?', '+esc(f.line):''}</small>`:f.note?`<small>${esc(f.note)}</small>`:''}</span><em${v?' class="v"':''}>${v||(view?'':'Rate')}</em></button><button class="x ed" data-k="${esc(b.id)}/${esc(f.id)}" aria-label="Delete ${esc(f.name)}">${X}</button></li>`};
 const pass=(b,f)=>S.f==='all'||(S.f==='done')===!!rateOf(b.id,f.id);
 function body(b,fs){
   const by=new Map();for(const f of fs){if(!by.has(f.line))by.set(f.line,[]);by.get(f.line).push(f)}
@@ -1235,7 +843,7 @@ $('seg').onclick=e=>{const f=e.target.dataset.f;if(f){S.f=f;drawList();snap()}};
 let sh=null;
 const side=stars($('starsSheet'),v=>{if(!sh)return;setRate(sh.b,sh.f,v);$('shR').disabled=false;draw()});
 $('shP').onclick=()=>askPhoto(sh.b,sh.f);$('shQ').onclick=()=>{const {b,f}=sh,had=rec(b.id).p[f.id];save(b.id,{p:{[f.id]:''}});openSheet(b,f,true);draw();toast('Photo removed',()=>{save(b.id,{p:{[f.id]:had}});if($('sheet').open)openSheet(b,f,true)})};
-function openSheet(b,f,again){sh={b,f};$('shC').innerHTML=can(b,f,'',1);$('shP').hidden=!mayPhoto();$('shP').lastChild.textContent=photo(b,f)?'Change photo':'Use my own photo';$('shQ').hidden=!mayPhoto()||!photo(b,f);$('shN').textContent=f.name;$('shB').textContent=b.name+(f.line?', '+f.line:'');const v=rateOf(b.id,f.id);side.show(v);$('shR').disabled=!v;if(!again)$('sheet').showModal()}
+function openSheet(b,f,again){sh={b,f};$('shC').innerHTML=can(b,f,'',1);$('shP').hidden=!mayPhoto();$('shP').lastChild.textContent=photo(b,f)?'Change photo':'Use my own photo';$('shQ').hidden=!mayPhoto()||!photo(b,f);$('shN').textContent=f.name;$('shB').textContent=b.name+(f.line?', '+f.line:'')+(f.note?'. '+f.note:'');const v=rateOf(b.id,f.id);side.show(v);$('shR').disabled=!v;if(!again)$('sheet').showModal()}
 $('shX').onclick=()=>$('sheet').close();
 $('shR').onclick=()=>{setRate(sh.b,sh.f,0);side.show(0);$('shR').disabled=true;draw()};
 $('shD').onclick=()=>{const {b,f}=sh;$('sheet').close();const u=killFlavor(b,f);toast(f.name+' deleted',u);draw()};
